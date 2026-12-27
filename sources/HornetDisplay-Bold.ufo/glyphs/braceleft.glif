@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="braceleft" format="2">
+  <advance width="550"/>
+  <unicode hex="007B"/>
+  <outline>
+    <contour>
+      <point x="325" y="700" type="line"/>
+      <point x="301" y="690" type="line"/>
+      <point x="235" y="624" type="line"/>
+      <point x="225" y="600" type="line"/>
+      <point x="225" y="430" type="line"/>
+      <point x="168" y="374" type="line"/>
+      <point x="168" y="326" type="line"/>
+      <point x="225" y="270" type="line"/>
+      <point x="225" y="100" type="line"/>
+      <point x="235" y="76" type="line"/>
+      <point x="301" y="10" type="line"/>
+      <point x="325" y="0" type="line"/>
+      <point x="375" y="0" type="line"/>
+      <point x="375" y="67" type="line"/>
+      <point x="339" y="67" type="line"/>
+      <point x="292" y="114" type="line"/>
+      <point x="292" y="283" type="line"/>
+      <point x="282" y="307" type="line"/>
+      <point x="239" y="350" type="line"/>
+      <point x="282" y="393" type="line"/>
+      <point x="292" y="417" type="line"/>
+      <point x="292" y="586" type="line"/>
+      <point x="339" y="633" type="line"/>
+      <point x="375" y="633" type="line"/>
+      <point x="375" y="700" type="line"/>
+    </contour>
+  </outline>
+</glyph>

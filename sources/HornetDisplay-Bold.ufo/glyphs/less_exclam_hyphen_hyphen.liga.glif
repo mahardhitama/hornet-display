@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="less_exclam_hyphen_hyphen.liga" format="2">
+  <advance width="550"/>
+  <outline>
+    <contour>
+      <point x="458" y="317" type="line"/>
+      <point x="458" y="383" type="line"/>
+      <point x="-458" y="383" type="line"/>
+      <point x="-458" y="317" type="line"/>
+    </contour>
+    <component base="less" xOffset="-1600"/>
+    <component base="exclam" xOffset="-1100"/>
+  </outline>
+</glyph>

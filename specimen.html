@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Hornet Display specimen</title>
+<meta name="description" content="Character sheet and sample text for Hornet Display, an open-source monospaced display typeface.">
+<link rel="preload" href="HornetDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Hornet Display"; src: url("HornetDisplay-Regular.woff2") format("woff2"), url("HornetDisplay-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Hornet Display"; src: url("HornetDisplay-Bold.woff2") format("woff2"), url("HornetDisplay-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+:root { color-scheme: dark; --bg: #14120d; --panel: #1c1912; --line: #3a3424; --fg: #ece6d6; --dim: #a89f88; --hot: #ffc21a; --warm: #ff9447; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1.125rem/1.7 "Hornet Display", ui-monospace, monospace; }
+body:has(#bold:checked) .specimen { font-weight: 700; }
+body:has(#zero:checked) .specimen { font-feature-settings: "zero"; }
+body:has(#liga:not(:checked)) .specimen { font-variant-ligatures: none; }
+a { color: inherit; text-underline-offset: .3em; text-decoration-color: var(--hot); }
+a:hover { color: var(--hot); }
+:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
+em, .n { font-style: normal; color: var(--hot); }
+section { border-top: 1px solid var(--line); padding: clamp(3.5rem, 9vw, 7rem) clamp(1rem, 4vw, 4rem); }
+section > * { max-width: 78rem; margin-inline: auto; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+h2 { font-weight: 400; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.1; margin-bottom: 1.5rem; text-wrap: balance; }
+h3 { font-weight: 400; font-size: 1rem; color: var(--dim); margin: 2.5rem 0 .75rem; }
+.lede { max-width: 60ch; margin: 0 auto 0 max(0px, (100% - 78rem) / 2); }
+
+.hero { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; border: 0; padding-block: 2rem 3rem; }
+.hero h1 { align-self: center; text-align: center; font-weight: 400; font-size: min(24vw, 21rem); line-height: 1; }
+.hero h1 span { display: block; font-size: .857em; }
+.hero h1 span:first-child { font-size: 1em; }
+.links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; justify-content: center; align-items: center; }
+.links .get { border: 2px solid var(--hot); padding: .7rem 1.4rem; font-weight: 700; text-decoration: none; }
+.links .get:hover { background: var(--hot); color: var(--bg); }
+
+.say { font-size: clamp(1.35rem, 4.2vw, 3rem); line-height: 1.6; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2.5rem; }
+.stats div { display: flex; flex-direction: column-reverse; }
+.stats dd { font-size: 4rem; line-height: 1.1; color: var(--hot); }
+
+.bar { position: sticky; top: 0; z-index: 1; max-width: none; margin: 0; background: var(--bg); border-block: 1px solid var(--line); padding: .75rem clamp(1rem, 4vw, 4rem); display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+.bar label { display: inline-flex; gap: .6rem; align-items: center; cursor: pointer; min-height: 2rem; }
+.bar input { accent-color: var(--hot); width: 1.1rem; height: 1.1rem; margin: 0; }
+
+.sizes p { white-space: nowrap; overflow: hidden; line-height: 1.35; }
+.ligas { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); max-width: 78rem; padding: 0 1px 1px 0; }
+.ligas div { border: 1px solid var(--line); margin: 0 -1px -1px 0; padding: 1rem .75rem; text-align: center; }
+.ligas b { display: block; font-weight: inherit; font-size: 2.25rem; line-height: 1.4; }
+.ligas small { color: var(--dim); font-size: 1rem; font-variant-ligatures: none; font-weight: 400; }
+
+pre { margin: 0 auto; font: inherit; line-height: 1.6; background: var(--panel); border: 1px solid var(--line); padding: 1.5rem; overflow-x: auto; tab-size: 2; }
+pre.box { line-height: 1.05; }
+.k { color: var(--hot); } .s { color: var(--warm); } .c { color: var(--dim); }
+.two { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); }
+.two > * { min-width: 0; margin: 0; }
+
+.prose { columns: 2 24rem; column-gap: 3rem; }
+.prose p { margin-bottom: 1.2rem; max-width: 62ch; }
+.langs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2rem 3rem; }
+.langs dt { color: var(--dim); font-size: 1rem; }
+.langs dd { font-size: 1.35rem; line-height: 1.6; }
+
+.sheet { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2.5rem; align-items: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.4rem, 1fr)); }
+.grid button { appearance: none; background: none; border: 1px solid transparent; color: inherit; font: inherit; font-size: 1.9rem; line-height: 1; height: 3.8rem; cursor: pointer; overflow: hidden; }
+.grid button:hover { color: var(--hot); }
+.grid button[aria-pressed="true"] { border-color: var(--hot); color: var(--hot); }
+.view { position: sticky; top: 5rem; border: 1px solid var(--line); background: var(--panel); padding: 1.25rem; }
+.view output { display: block; font-size: 11rem; line-height: 1.15; text-align: center; overflow: hidden; }
+.view p { text-align: center; }
+@media (max-width: 52rem) {
+  .sheet { grid-template-columns: minmax(0, 1fr); }
+  .view { top: auto; bottom: 0; order: 2; display: flex; align-items: center; gap: 1.5rem; padding: .5rem 1.25rem; }
+  .view output { font-size: 4rem; }
+  .bar { position: static; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <h1><span>Hornet</span><span>Display</span></h1>
+  <nav class="links" aria-label="Downloads">
+    <a class="get" href="HornetDisplay-Regular.ttf" download>Regular TTF</a>
+    <a class="get" href="HornetDisplay-Bold.ttf" download>Bold TTF</a>
+    <a href="https://github.com/0x408/hornet-display">Repository</a>
+    <a href="#characters">Characters</a>
+  </nav>
+</section>
+
+<section>
+  <p class="say">Hornet Display is an <em>open-source</em>, <em>monospaced</em> typeface with one stroke width, <em>clipped corners</em> and no lowercase. Drawn for <em>headlines</em>, <em>readouts</em> and <em>code</em>.</p>
+</section>
+
+<section>
+  <dl class="stats">
+    <div><dt>Characters</dt><dd>442</dd></div>
+    <div><dt>Ligatures</dt><dd>48</dd></div>
+    <div><dt>Weights</dt><dd>2</dd></div>
+    <div><dt>Units, every cell</dt><dd>550</dd></div>
+  </dl>
+</section>
+
+<form class="bar" aria-label="Specimen settings" autocomplete="off">
+  <label><input type="checkbox" id="bold"> Bold</label>
+  <label><input type="checkbox" id="liga" checked> Ligatures</label>
+  <label><input type="checkbox" id="zero"> Slashed zero</label>
+</form>
+
+<div class="specimen">
+<section>
+  <h2>Sizes</h2>
+  <div class="sizes">
+    <p style="font-size:7rem">Vespa crabro</p>
+    <p style="font-size:4.5rem">Six legs, four wings</p>
+    <p style="font-size:3rem">Quick zephyrs blow, vexing Jim</p>
+    <p style="font-size:2rem">Sphinx of black quartz, judge my vow 0123456789</p>
+    <p style="font-size:1.35rem">Pack my box with five dozen liquor jugs &amp; ship it @ 09:45 for €18.50</p>
+    <p style="font-size:1rem">The five boxing wizards jump quickly (at least 3× per day), then rest until ½ past six.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Sample text</h2>
+  <div class="prose">
+    <p>A hornet builds in paper. She strips dry wood from a fence post, chews it to pulp and lays it down in a narrow ribbon. Row joins row, and the cells close into hexagons: straight walls, blunt corners, nothing spare.</p>
+    <p>These letters are built the same way. Each one is a single line of constant width, folded at 45° wherever a curve would normally go. The regular weight draws that line 1 unit thick; the bold draws it at 2. The skeleton underneath stays put.</p>
+    <p>Because every character fills an identical cell, columns line up by themselves. Prices, times and part numbers sit in ranks: 08:15, 12:40, 23:59, ready for a departure board or a terminal.</p>
+    <p>“Is there a lowercase?” No – type in either case and you get capitals. Set it large, give it room, and keep long reading for another face.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Ligatures</h2>
+  <p class="lede">Operators join up as you type. Each keeps the width of the characters it replaces, so nothing shifts. Turn them off in the bar above to compare.</p>
+  <h3>All 48</h3>
+  <div class="ligas" id="ligas"></div>
+</section>
+
+<section>
+  <h2>Code and terminal</h2>
+  <div class="two">
+<pre tabindex="0" aria-label="JavaScript sample"><span class="c">// Find every nest within range</span>
+<span class="k">const</span> near = (nests, at, max = <span class="n">250</span>) =&gt;
+  nests
+    .filter(n =&gt; n.live !== <span class="k">false</span>)
+    .filter(n =&gt; dist(n, at) &lt;= max)
+    .map(n =&gt; n.wings ?? <span class="n">4</span>);
+
+<span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i != near.length; i++) {
+  <span class="k">if</span> (a &gt;= b &amp;&amp; c == d) swarm?.push(...near);
+}
+<span class="c">/* 0xFF &gt;&gt; 2 === 63 */</span></pre>
+<pre tabindex="0" aria-label="Rust and markup sample"><span class="k">fn</span> climb(h: <span class="k">f32</span>) -&gt; Result&lt;Nest, Err&gt; {
+  <span class="k">let</span> cells = Vec::&lt;Cell&gt;::new();
+  <span class="k">match</span> h {
+    <span class="n">0.0</span>..=<span class="n">9.5</span> =&gt; Ok(Nest::from(cells)),
+    _ =&gt; Err(<span class="s">"too high"</span>),
+  }
+}
+
+<span class="c">&lt;!-- markup --&gt;</span>
+&lt;<span class="k">nest</span> cells=<span class="s">"640"</span>&gt;&lt;<span class="k">queen</span> /&gt;&lt;/<span class="k">nest</span>&gt;
+
+total := a |&gt; sum <span class="c">-- pipes too</span></pre>
+<pre class="box" tabindex="0" aria-label="Terminal table sample">╔══════════════╤═══════╤════════════╗
+║ <span class="k">NEST</span>         │ <span class="k">CELLS</span> │ <span class="k">LOAD</span>       ║
+╠══════════════╪═══════╪════════════╣
+║ Oak, north   │   640 │ <span class="k">████████</span><span class="c">░░</span> ║
+║ Barn eaves   │   312 │ <span class="k">█████</span><span class="c">░░░░░</span> ║
+║ Old postbox  │    88 │ <span class="k">█▌</span><span class="c">░░░░░░░░</span> ║
+╚══════════════╧═══════╧════════════╝</pre>
+<pre class="box" tabindex="0" aria-label="Terminal tree and prompt sample">╭─ sources
+│  ├─ HornetDisplay-Regular.ufo
+│  ├─ HornetDisplay-Bold.ufo
+│  └─ build_glyphs.py
+╰─ svg ┄┄┄ <span class="k">418 files</span>
+
+ <span class="k">&#xe0a0;</span> main <span class="k">&#xe0b1;</span> ✓ built <span class="k">&#xe0b1;</span> ✗ hinted <span class="k">&#xe0b1;</span> ↵</pre>
+  </div>
+</section>
+
+<section>
+  <h2>Languages</h2>
+  <dl class="langs" id="langs">
+    <div lang="de"><dt>Deutsch</dt><dd>Zwölf Boxkämpfer jagen Viktor quer über den großen Sylter Deich</dd></div>
+    <div lang="fr"><dt>Français</dt><dd>Voix ambiguë d’un cœur qui, au zéphyr, préfère les jattes de kiwis</dd></div>
+    <div lang="es"><dt>Español</dt><dd>¿Quién vio al pingüino? ¡El niño, bajo la montaña!</dd></div>
+    <div lang="pt"><dt>Português</dt><dd>À noite, vovô Kowalsky vê o ímã cair no pé do pinguim</dd></div>
+    <div lang="it"><dt>Italiano</dt><dd>Così è la città: più luce, perché no?</dd></div>
+    <div lang="nl"><dt>Nederlands</dt><dd>Pa’s wijze lynx bezag vroom het fikse aquaduct</dd></div>
+    <div lang="sv"><dt>Svenska</dt><dd>Flygande bäckasiner söka hwila på mjuka tuvor</dd></div>
+    <div lang="da"><dt>Dansk</dt><dd>Quizdeltagerne på Ærø spiste jordbær med fløde</dd></div>
+    <div lang="is"><dt>Íslenska</dt><dd>Kæmi ný öxi hér, ykist þjófum nú bæði víl og ádrepa</dd></div>
+    <div lang="fi"><dt>Suomi</dt><dd>Törkylempijävongahdus</dd></div>
+  </dl>
+</section>
+
+<section id="characters">
+  <h2>Characters</h2>
+  <div class="sheet">
+    <div id="groups"></div>
+    <aside class="view" aria-live="polite"><output id="big">A</output><p id="code">U+0041</p></aside>
+  </div>
+</section>
+</div>
+</main>
+<script>
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String.fromCodePoint(a + i)).join("");
+const groups = {
+  "Letters": range(0x41, 0x5A) + "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØŒÙÚÛÜÝŸÞŠŽẞ",
+  "Lowercase, drawn as capitals": range(0x61, 0x7A) + "àáâãäåæçèéêëìíîïðñòóôõöøœùúûüýÿþšžß",
+  "Figures": "0123456789¹²³¼½¾ªº",
+  "Punctuation": "!¡?¿.,:;…·•'\"‘’‚“”„‹›«»-–—_()[]{}/\\|¦@&#*§¶†‡©®™°´`¨ˆ˜¯¸␣",
+  "Currency": "$¢£¥€¤ƒ",
+  "Mathematics": "+−±×÷=≠≡≈~<>≤≥^¬%‰∞√∑∏∂∫∆∇Ωµπλ∀∃∈⊂⊃∅∧∨∩∪",
+  "Arrows and shapes": "←→↑↓↔↕⇐⇒⇔↵■□▲△▼▽◀◁▶▷◆◇●○✓✗",
+  "Box drawing": range(0x2500, 0x257F),
+  "Blocks and Powerline": range(0x2580, 0x259F) + "\ue0a0\ue0b0\ue0b1\ue0b2\ue0b3",
+};
+const ligatures = "-> --> <- <-- <-> <--> => ==> <== <=> <==> == === != !== <= >= <> |> <| && || !! ?? ?. :: := ;; .. ... ++ -- ** ## // /// /* */ << >> <<< >>> <<= >>= </ /> </> <!--".split(" ");
+const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? "" });
+
+for (const seq of ligatures) {
+  const cell = el("div");
+  cell.append(el("b", seq), el("small", seq));
+  document.getElementById("ligas").append(cell);
+}
+const holder = document.getElementById("groups");
+for (const [title, chars] of Object.entries(groups)) {
+  const grid = el("div");
+  grid.className = "grid";
+  for (const ch of chars) {
+    const b = el("button", ch);
+    b.type = "button";
+    b.setAttribute("aria-pressed", ch === "A");
+    grid.append(b);
+  }
+  holder.append(el("h3", title), grid);
+}
+holder.addEventListener("click", ({ target }) => {
+  const b = target.closest("button");
+  if (!b) return;
+  holder.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+  b.setAttribute("aria-pressed", "true");
+  document.getElementById("big").textContent = b.textContent;
+  document.getElementById("code").textContent = "U+" + b.textContent.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+});
+</script>
+</body>
+</html>

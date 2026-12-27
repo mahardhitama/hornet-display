@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="exclam_equal.liga" format="2">
+  <advance width="550"/>
+  <outline>
+    <contour>
+      <point x="458" y="467" type="line"/>
+      <point x="84" y="467" type="line"/>
+      <point x="147" y="621" type="line"/>
+      <point x="86" y="646" type="line"/>
+      <point x="12" y="467" type="line"/>
+      <point x="-458" y="467" type="line"/>
+      <point x="-458" y="400" type="line"/>
+      <point x="-15" y="400" type="line"/>
+      <point x="-57" y="300" type="line"/>
+      <point x="-458" y="300" type="line"/>
+      <point x="-458" y="233" type="line"/>
+      <point x="-84" y="233" type="line"/>
+      <point x="-147" y="79" type="line"/>
+      <point x="-86" y="54" type="line"/>
+      <point x="-12" y="233" type="line"/>
+      <point x="458" y="233" type="line"/>
+      <point x="458" y="300" type="line"/>
+      <point x="15" y="300" type="line"/>
+      <point x="57" y="400" type="line"/>
+      <point x="458" y="400" type="line"/>
+    </contour>
+  </outline>
+</glyph>

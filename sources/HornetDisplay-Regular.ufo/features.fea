@@ -1,0 +1,414 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+lookup liga_0 {
+  ignore sub [less] less' exclam' hyphen' hyphen';
+  ignore sub less' exclam' hyphen' hyphen' [hyphen];
+  sub liga.spacer liga.spacer liga.spacer hyphen' by less_exclam_hyphen_hyphen.liga;
+  sub liga.spacer liga.spacer hyphen' hyphen by liga.spacer;
+  sub liga.spacer exclam' hyphen hyphen by liga.spacer;
+  sub less' exclam hyphen hyphen by liga.spacer;
+} liga_0;
+
+lookup liga_1 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' hyphen' hyphen' greater';
+  ignore sub less' hyphen' hyphen' greater' [bar equal greater less];
+  sub liga.spacer liga.spacer liga.spacer greater' by less_hyphen_hyphen_greater.liga;
+  sub liga.spacer liga.spacer hyphen' greater by liga.spacer;
+  sub liga.spacer hyphen' hyphen greater by liga.spacer;
+  sub less' hyphen hyphen greater by liga.spacer;
+} liga_1;
+
+lookup liga_2 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' equal' equal' greater';
+  ignore sub less' equal' equal' greater' [bar equal greater less];
+  sub liga.spacer liga.spacer liga.spacer greater' by less_equal_equal_greater.liga;
+  sub liga.spacer liga.spacer equal' greater by liga.spacer;
+  sub liga.spacer equal' equal greater by liga.spacer;
+  sub less' equal equal greater by liga.spacer;
+} liga_2;
+
+lookup liga_3 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] exclam' equal' equal';
+  ignore sub exclam' equal' equal' [bar equal greater less];
+  sub liga.spacer liga.spacer equal' by exclam_equal_equal.liga;
+  sub liga.spacer equal' equal by liga.spacer;
+  sub exclam' equal equal by liga.spacer;
+} liga_3;
+
+lookup liga_4 {
+  ignore sub [hyphen] hyphen' hyphen' greater';
+  ignore sub hyphen' hyphen' greater' [greater];
+  sub liga.spacer liga.spacer greater' by hyphen_hyphen_greater.liga;
+  sub liga.spacer hyphen' greater by liga.spacer;
+  sub hyphen' hyphen greater by liga.spacer;
+} liga_4;
+
+lookup liga_5 {
+  ignore sub [period] period' period' period';
+  ignore sub period' period' period' [bar equal greater less period];
+  sub liga.spacer liga.spacer period' by period_period_period.liga;
+  sub liga.spacer period' period by liga.spacer;
+  sub period' period period by liga.spacer;
+} liga_5;
+
+lookup liga_6 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] slash' slash' slash';
+  ignore sub slash' slash' slash' [bar equal greater less slash];
+  sub liga.spacer liga.spacer slash' by slash_slash_slash.liga;
+  sub liga.spacer slash' slash by liga.spacer;
+  sub slash' slash slash by liga.spacer;
+} liga_6;
+
+lookup liga_7 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' hyphen' hyphen';
+  ignore sub less' hyphen' hyphen' [bar equal greater hyphen less];
+  sub liga.spacer liga.spacer hyphen' by less_hyphen_hyphen.liga;
+  sub liga.spacer hyphen' hyphen by liga.spacer;
+  sub less' hyphen hyphen by liga.spacer;
+} liga_7;
+
+lookup liga_8 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' hyphen' greater';
+  ignore sub less' hyphen' greater' [bar equal greater less];
+  sub liga.spacer liga.spacer greater' by less_hyphen_greater.liga;
+  sub liga.spacer hyphen' greater by liga.spacer;
+  sub less' hyphen greater by liga.spacer;
+} liga_8;
+
+lookup liga_9 {
+  ignore sub [less] less' slash' greater';
+  ignore sub less' slash' greater' [greater];
+  sub liga.spacer liga.spacer greater' by less_slash_greater.liga;
+  sub liga.spacer slash' greater by liga.spacer;
+  sub less' slash greater by liga.spacer;
+} liga_9;
+
+lookup liga_10 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' less' less';
+  ignore sub less' less' less' [bar equal greater less];
+  sub liga.spacer liga.spacer less' by less_less_less.liga;
+  sub liga.spacer less' less by liga.spacer;
+  sub less' less less by liga.spacer;
+} liga_10;
+
+lookup liga_11 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' less' equal';
+  ignore sub less' less' equal' [bar equal greater less];
+  sub liga.spacer liga.spacer equal' by less_less_equal.liga;
+  sub liga.spacer less' equal by liga.spacer;
+  sub less' less equal by liga.spacer;
+} liga_11;
+
+lookup liga_12 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' equal' equal';
+  ignore sub less' equal' equal' [bar equal greater less];
+  sub liga.spacer liga.spacer equal' by less_equal_equal.liga;
+  sub liga.spacer equal' equal by liga.spacer;
+  sub less' equal equal by liga.spacer;
+} liga_12;
+
+lookup liga_13 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' equal' greater';
+  ignore sub less' equal' greater' [bar equal greater less];
+  sub liga.spacer liga.spacer greater' by less_equal_greater.liga;
+  sub liga.spacer equal' greater by liga.spacer;
+  sub less' equal greater by liga.spacer;
+} liga_13;
+
+lookup liga_14 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] equal' equal' equal';
+  ignore sub equal' equal' equal' [bar equal greater less];
+  sub liga.spacer liga.spacer equal' by equal_equal_equal.liga;
+  sub liga.spacer equal' equal by liga.spacer;
+  sub equal' equal equal by liga.spacer;
+} liga_14;
+
+lookup liga_15 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] equal' equal' greater';
+  ignore sub equal' equal' greater' [bar equal greater less];
+  sub liga.spacer liga.spacer greater' by equal_equal_greater.liga;
+  sub liga.spacer equal' greater by liga.spacer;
+  sub equal' equal greater by liga.spacer;
+} liga_15;
+
+lookup liga_16 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] greater' greater' equal';
+  ignore sub greater' greater' equal' [bar equal greater less];
+  sub liga.spacer liga.spacer equal' by greater_greater_equal.liga;
+  sub liga.spacer greater' equal by liga.spacer;
+  sub greater' greater equal by liga.spacer;
+} liga_16;
+
+lookup liga_17 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] greater' greater' greater';
+  ignore sub greater' greater' greater' [bar equal greater less];
+  sub liga.spacer liga.spacer greater' by greater_greater_greater.liga;
+  sub liga.spacer greater' greater by liga.spacer;
+  sub greater' greater greater by liga.spacer;
+} liga_17;
+
+lookup liga_18 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] exclam' exclam';
+  ignore sub exclam' exclam' [exclam];
+  sub liga.spacer exclam' by exclam_exclam.liga;
+  sub exclam' exclam by liga.spacer;
+} liga_18;
+
+lookup liga_19 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] exclam' equal';
+  ignore sub exclam' equal' [bar equal greater less];
+  sub liga.spacer equal' by exclam_equal.liga;
+  sub exclam' equal by liga.spacer;
+} liga_19;
+
+lookup liga_20 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less numbersign plus slash] numbersign' numbersign';
+  ignore sub numbersign' numbersign' [bar equal greater less numbersign];
+  sub liga.spacer numbersign' by numbersign_numbersign.liga;
+  sub numbersign' numbersign by liga.spacer;
+} liga_20;
+
+lookup liga_21 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] ampersand' ampersand';
+  ignore sub ampersand' ampersand' [ampersand];
+  sub liga.spacer ampersand' by ampersand_ampersand.liga;
+  sub ampersand' ampersand by liga.spacer;
+} liga_21;
+
+lookup liga_22 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] asterisk' asterisk';
+  ignore sub asterisk' asterisk' [asterisk bar equal greater less];
+  sub liga.spacer asterisk' by asterisk_asterisk.liga;
+  sub asterisk' asterisk by liga.spacer;
+} liga_22;
+
+lookup liga_23 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] asterisk' slash';
+  ignore sub asterisk' slash' [bar equal greater less slash];
+  sub liga.spacer slash' by asterisk_slash.liga;
+  sub asterisk' slash by liga.spacer;
+} liga_23;
+
+lookup liga_24 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] plus' plus';
+  ignore sub plus' plus' [bar equal greater less plus];
+  sub liga.spacer plus' by plus_plus.liga;
+  sub plus' plus by liga.spacer;
+} liga_24;
+
+lookup liga_25 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] hyphen' hyphen';
+  ignore sub hyphen' hyphen' [bar equal greater hyphen less];
+  sub liga.spacer hyphen' by hyphen_hyphen.liga;
+  sub hyphen' hyphen by liga.spacer;
+} liga_25;
+
+lookup liga_26 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] hyphen' greater';
+  ignore sub hyphen' greater' [bar equal greater less];
+  sub liga.spacer greater' by hyphen_greater.liga;
+  sub hyphen' greater by liga.spacer;
+} liga_26;
+
+lookup liga_27 {
+  ignore sub [period] period' period';
+  ignore sub period' period' [bar equal greater less period];
+  sub liga.spacer period' by period_period.liga;
+  sub period' period by liga.spacer;
+} liga_27;
+
+lookup liga_28 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] slash' asterisk';
+  ignore sub slash' asterisk' [asterisk bar equal greater less];
+  sub liga.spacer asterisk' by slash_asterisk.liga;
+  sub slash' asterisk by liga.spacer;
+} liga_28;
+
+lookup liga_29 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] slash' slash';
+  ignore sub slash' slash' [bar equal greater less slash];
+  sub liga.spacer slash' by slash_slash.liga;
+  sub slash' slash by liga.spacer;
+} liga_29;
+
+lookup liga_30 {
+  ignore sub [slash] slash' greater';
+  ignore sub slash' greater' [greater];
+  sub liga.spacer greater' by slash_greater.liga;
+  sub slash' greater by liga.spacer;
+} liga_30;
+
+lookup liga_31 {
+  ignore sub [colon] colon' colon';
+  ignore sub colon' colon' [colon];
+  sub liga.spacer colon' by colon_colon.liga;
+  sub colon' colon by liga.spacer;
+} liga_31;
+
+lookup liga_32 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] colon' equal';
+  ignore sub colon' equal' [bar equal greater less];
+  sub liga.spacer equal' by colon_equal.liga;
+  sub colon' equal by liga.spacer;
+} liga_32;
+
+lookup liga_33 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus semicolon slash] semicolon' semicolon';
+  ignore sub semicolon' semicolon' [bar equal greater less semicolon];
+  sub liga.spacer semicolon' by semicolon_semicolon.liga;
+  sub semicolon' semicolon by liga.spacer;
+} liga_33;
+
+lookup liga_34 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' hyphen';
+  ignore sub less' hyphen' [bar equal greater hyphen less];
+  sub liga.spacer hyphen' by less_hyphen.liga;
+  sub less' hyphen by liga.spacer;
+} liga_34;
+
+lookup liga_35 {
+  ignore sub [less] less' slash';
+  ignore sub less' slash' [slash];
+  sub liga.spacer slash' by less_slash.liga;
+  sub less' slash by liga.spacer;
+} liga_35;
+
+lookup liga_36 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' less';
+  ignore sub less' less' [bar equal greater less];
+  sub liga.spacer less' by less_less.liga;
+  sub less' less by liga.spacer;
+} liga_36;
+
+lookup liga_37 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' equal';
+  ignore sub less' equal' [bar equal greater less];
+  sub liga.spacer equal' by less_equal.liga;
+  sub less' equal by liga.spacer;
+} liga_37;
+
+lookup liga_38 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' greater';
+  ignore sub less' greater' [bar equal greater less];
+  sub liga.spacer greater' by less_greater.liga;
+  sub less' greater by liga.spacer;
+} liga_38;
+
+lookup liga_39 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] less' bar';
+  ignore sub less' bar' [bar equal greater less];
+  sub liga.spacer bar' by less_bar.liga;
+  sub less' bar by liga.spacer;
+} liga_39;
+
+lookup liga_40 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] equal' equal';
+  ignore sub equal' equal' [bar equal greater less];
+  sub liga.spacer equal' by equal_equal.liga;
+  sub equal' equal by liga.spacer;
+} liga_40;
+
+lookup liga_41 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] equal' greater';
+  ignore sub equal' greater' [bar equal greater less];
+  sub liga.spacer greater' by equal_greater.liga;
+  sub equal' greater by liga.spacer;
+} liga_41;
+
+lookup liga_42 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] greater' equal';
+  ignore sub greater' equal' [bar equal greater less];
+  sub liga.spacer equal' by greater_equal.liga;
+  sub greater' equal by liga.spacer;
+} liga_42;
+
+lookup liga_43 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] greater' greater';
+  ignore sub greater' greater' [bar equal greater less];
+  sub liga.spacer greater' by greater_greater.liga;
+  sub greater' greater by liga.spacer;
+} liga_43;
+
+lookup liga_44 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus question slash] question' period';
+  ignore sub question' period' [bar equal greater less period];
+  sub liga.spacer period' by question_period.liga;
+  sub question' period by liga.spacer;
+} liga_44;
+
+lookup liga_45 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus question slash] question' question';
+  ignore sub question' question' [question];
+  sub liga.spacer question' by question_question.liga;
+  sub question' question by liga.spacer;
+} liga_45;
+
+lookup liga_46 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] bar' greater';
+  ignore sub bar' greater' [bar equal greater less];
+  sub liga.spacer greater' by bar_greater.liga;
+  sub bar' greater by liga.spacer;
+} liga_46;
+
+lookup liga_47 {
+  ignore sub [ampersand asterisk bar colon equal exclam greater hyphen less plus slash] bar' bar';
+  ignore sub bar' bar' [bar];
+  sub liga.spacer bar' by bar_bar.liga;
+  sub bar' bar by liga.spacer;
+} liga_47;
+
+feature calt {
+  lookup liga_0;
+  lookup liga_1;
+  lookup liga_2;
+  lookup liga_3;
+  lookup liga_4;
+  lookup liga_5;
+  lookup liga_6;
+  lookup liga_7;
+  lookup liga_8;
+  lookup liga_9;
+  lookup liga_10;
+  lookup liga_11;
+  lookup liga_12;
+  lookup liga_13;
+  lookup liga_14;
+  lookup liga_15;
+  lookup liga_16;
+  lookup liga_17;
+  lookup liga_18;
+  lookup liga_19;
+  lookup liga_20;
+  lookup liga_21;
+  lookup liga_22;
+  lookup liga_23;
+  lookup liga_24;
+  lookup liga_25;
+  lookup liga_26;
+  lookup liga_27;
+  lookup liga_28;
+  lookup liga_29;
+  lookup liga_30;
+  lookup liga_31;
+  lookup liga_32;
+  lookup liga_33;
+  lookup liga_34;
+  lookup liga_35;
+  lookup liga_36;
+  lookup liga_37;
+  lookup liga_38;
+  lookup liga_39;
+  lookup liga_40;
+  lookup liga_41;
+  lookup liga_42;
+  lookup liga_43;
+  lookup liga_44;
+  lookup liga_45;
+  lookup liga_46;
+  lookup liga_47;
+} calt;
+
+feature zero {
+  sub zero by zero.zero;
+} zero;

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="union" format="2">
+  <advance width="550"/>
+  <unicode hex="222A"/>
+  <outline>
+    <contour>
+      <point x="75" y="250" type="line"/>
+      <point x="85" y="226" type="line"/>
+      <point x="185" y="126" type="line"/>
+      <point x="208" y="117" type="line"/>
+      <point x="342" y="117" type="line"/>
+      <point x="365" y="126" type="line"/>
+      <point x="465" y="226" type="line"/>
+      <point x="475" y="250" type="line"/>
+      <point x="475" y="550" type="line"/>
+      <point x="408" y="550" type="line"/>
+      <point x="408" y="264" type="line"/>
+      <point x="328" y="183" type="line"/>
+      <point x="222" y="183" type="line"/>
+      <point x="142" y="264" type="line"/>
+      <point x="142" y="550" type="line"/>
+      <point x="75" y="550" type="line"/>
+    </contour>
+  </outline>
+</glyph>

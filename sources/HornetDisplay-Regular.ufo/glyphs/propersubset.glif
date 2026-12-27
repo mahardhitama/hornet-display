@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="propersubset" format="2">
+  <advance width="550"/>
+  <unicode hex="2282"/>
+  <outline>
+    <contour>
+      <point x="208" y="567" type="line"/>
+      <point x="197" y="562" type="line"/>
+      <point x="80" y="445" type="line"/>
+      <point x="75" y="433" type="line"/>
+      <point x="75" y="267" type="line"/>
+      <point x="80" y="255" type="line"/>
+      <point x="197" y="138" type="line"/>
+      <point x="208" y="133" type="line"/>
+      <point x="458" y="133" type="line"/>
+      <point x="458" y="167" type="line"/>
+      <point x="215" y="167" type="line"/>
+      <point x="108" y="274" type="line"/>
+      <point x="108" y="426" type="line"/>
+      <point x="215" y="533" type="line"/>
+      <point x="458" y="533" type="line"/>
+      <point x="458" y="567" type="line"/>
+    </contour>
+  </outline>
+</glyph>

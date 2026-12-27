@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="SF500000" format="2">
+  <advance width="550"/>
+  <unicode hex="2558"/>
+  <outline>
+    <contour>
+      <point x="292" y="900" type="line"/>
+      <point x="258" y="900" type="line"/>
+      <point x="258" y="300" type="line"/>
+      <point x="550" y="300" type="line"/>
+      <point x="550" y="333" type="line"/>
+      <point x="292" y="333" type="line"/>
+      <point x="292" y="417" type="line"/>
+      <point x="550" y="417" type="line"/>
+      <point x="550" y="450" type="line"/>
+      <point x="292" y="450" type="line"/>
+    </contour>
+  </outline>
+</glyph>

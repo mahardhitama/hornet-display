@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="less_hyphen_hyphen_greater.liga" format="2">
+  <advance width="550"/>
+  <outline>
+    <contour>
+      <point x="-1615" y="326" type="line"/>
+      <point x="-1449" y="160" type="line"/>
+      <point x="-1401" y="207" type="line"/>
+      <point x="-1511" y="317" type="line"/>
+      <point x="411" y="317" type="line"/>
+      <point x="301" y="207" type="line"/>
+      <point x="349" y="160" type="line"/>
+      <point x="515" y="326" type="line"/>
+      <point x="515" y="374" type="line"/>
+      <point x="349" y="540" type="line"/>
+      <point x="301" y="493" type="line"/>
+      <point x="411" y="383" type="line"/>
+      <point x="-1511" y="383" type="line"/>
+      <point x="-1401" y="493" type="line"/>
+      <point x="-1449" y="540" type="line"/>
+      <point x="-1615" y="374" type="line"/>
+    </contour>
+  </outline>
+</glyph>
