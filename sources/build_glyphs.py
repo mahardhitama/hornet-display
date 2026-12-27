@@ -363,7 +363,7 @@ def features():
             out.append("  sub " + " ".join([SPACER] * i + [g[i] + "'"] + g[i + 1:]) + f" by {to};")
         out += [f"}} liga_{k};", ""]
     out += ["feature calt {"] + [f"  lookup liga_{k};" for k in range(len(LIGATURES))] + ["} calt;", ""]
-    out += ["feature zero {", "  sub zero by zero.zero;", "} zero;", ""]
+    out += ["feature zero {", "  sub zero by zero.zero;", "} zero;", "", "feature ss01 {", "  sub zero.zero by zero;", "} ss01;", ""]
     return "\n".join(out)
 
 
@@ -458,11 +458,14 @@ def main():
         chars = characters(W)
         todo = [((n2(k) if len(k) == 1 else k), [ord(k)] if len(k) == 1 else [], g) for k, g in chars.items()]
         todo += [(k, [], g) for k, g in ligature_glyphs(W).items()]
+        # The digit 0 is slashed; the original plain "zero" glyph is reached through ss01.
+        todo = [(n, [0x30] if n == "zero.zero" else codes, g) for n, codes, g in todo]
         outlines = {n: contours(g) for n, _, g in todo}
 
         path = f"sources/HornetDisplay-{W}.ufo"
         ufo = Font.open(path)
         ufo["space"].unicodes, ufo["hyphen"].unicodes = [0x20, 0xA0], [0x2D, 0xAD, 0x2010, 0x2011]
+        ufo["zero"].unicodes = []
         for n, codes, g in todo:
             gl = ufo[n] if n in ufo else ufo.newGlyph(n)
             gl.clear()
@@ -479,7 +482,7 @@ def main():
         for n, codes, g in todo:
             # Lowercase shares the capital's drawing; box drawing, blocks and Powerline depend on cell position.
             if codes and not (0x2500 <= codes[0] < 0x25A0 or codes[0] >= 0xE000) and not (chr(codes[0]).islower() and chr(codes[0]) not in "ªºµπλƒ"):
-                svg(ufo, ufo[n], "svg/%s-%s.svg" % (ud.name(chr(codes[0])).lower().replace(" ", "-"), W))
+                svg(ufo, ufo[n], "svg/%s-%s.svg" % ("0-slashed" if n == "zero.zero" else ud.name(chr(codes[0])).lower().replace(" ", "-"), W))
 
         for ext in ("ttf", "woff", "woff2"):
             file = f"HornetDisplay-{W}.{ext}"

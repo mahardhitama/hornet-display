@@ -28,7 +28,7 @@ The result matches the shipped fonts except for slight differences in curved gly
 ## SVG conventions
 
 - One file per glyph per weight: `svg/<name>-<Weight>.svg`. Every glyph exists in both weights. Lowercase letters, box drawing, blocks, Powerline symbols and ligatures have no SVGs.
-- `<name>` is the character itself for `A`–`Z` and `0`–`9`, and the hyphenated lowercase Unicode character name for symbols (`full-stop`, `low-line`, `solidus`). The apostrophe is `apostrophe`.
+- `<name>` is the character itself for `A`–`Z` and `0`–`9`, and the hyphenated lowercase Unicode character name for symbols (`full-stop`, `low-line`, `solidus`). The apostrophe is `apostrophe`. `0` is the plain zero and `0-slashed` the default slashed one.
 - Each file contains a single `<path>` with `fill="#000"`. Shapes are filled outlines, not strokes.
 - `width`, `height` and `viewBox` are cropped to the glyph's bounds, so the SVGs carry no side bearings or baseline position. Those exist only in the fonts.
 - Capitals and digits are 21 units tall. Straight stems are 1 unit thick in Regular and 2 units in Bold.
@@ -42,5 +42,5 @@ The result matches the shipped fonts except for slight differences in curved gly
 - Coverage: printable ASCII, Windows-1252 (Western European), `ẞ`, common maths, arrows and shapes, box drawing and block elements (U+2500–U+259F) and five Powerline symbols.
 - Accented letters are components: base letter plus a `*comb.case` mark.
 - Box drawing and block glyphs span -150 to 900, the full line height including the line gap, so they join vertically.
-- Ligatures are in `calt`. The leading characters become an empty `liga.spacer` and the last one becomes a wide glyph (`*.liga`) that extends to the left, so every cell stays 550 wide. `zero` gives a slashed zero.
+- Ligatures are in `calt`. The leading characters become an empty `liga.spacer` and the last one becomes a wide glyph (`*.liga`) that extends to the left, so every cell stays 550 wide. The digit 0 maps to the slashed `zero.zero` glyph; `ss01` gives the original plain `zero`.
 - Only space, letters, digits and `" % ' ( ) * + , - . / : = ? \ _ °` come from the original FontLab export. All other glyphs were added with fontTools. They have no TrueType hinting, and a fresh export from the original FontLab project would drop them.

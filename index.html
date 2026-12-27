@@ -81,7 +81,7 @@ svg text { font-family: inherit; }
 #glass { --c: var(--beam); --g: var(--beam); --m: var(--beam); --a: var(--beam); --w: var(--beam); font-size: 22px; font-weight: 700; }
 #glass.col { --c: #54e4f7; --m: #ff83f2; --a: #ffb52e; --w: #f4faf6; }
 #glass.reg { font-weight: 400; }
-#glass.zero { font-feature-settings: "zero"; }
+#glass:not(.zero) { font-feature-settings: "ss01"; }
 #glass text { white-space: pre; fill: var(--g); }
 #glass path, #glass rect, #glass circle { stroke: var(--g); stroke-width: 2; fill: none; }
 #glass.reg path, #glass.reg rect, #glass.reg circle { stroke-width: 1.2; }
@@ -101,7 +101,7 @@ svg text { font-family: inherit; }
 .bar label { display: inline-flex; gap: .6rem; align-items: center; cursor: pointer; min-height: 2rem; }
 .bar input { accent-color: var(--amber); width: 1.1rem; height: 1.1rem; margin: 0; }
 body:has(#thin:checked) .try { font-weight: 400; }
-body:has(#zero:checked) .try { font-feature-settings: "zero"; }
+body:has(#zero:not(:checked)) .try { font-feature-settings: "ss01"; }
 body:has(#liga:not(:checked)) .try { font-variant-ligatures: none; }
 .edit { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); border: 1px solid var(--desk-line); }
 .edit figure { min-width: 0; padding: 1.5rem; }
@@ -243,13 +243,13 @@ footer { border-top: 2px solid var(--ink); padding: 2rem var(--pad); display: fl
     <div class="ddi" role="group" aria-label="Simulated cockpit display">
       <div class="keys t"><button aria-label="Flight page" data-page="HUD"></button><button aria-label="Engine page" data-page="ENG"></button><button aria-label="Navigation page" data-page="NAV"></button><button aria-label="Checklist page" data-page="CHK"></button></div>
       <div class="keys l"><button aria-label="Increase speed" data-goal="spd" data-by="20"></button><button aria-label="Decrease speed" data-goal="spd" data-by="-20"></button><button aria-label="Turn left 30 degrees" data-goal="hdg" data-by="-30"></button><button aria-label="Turn right 30 degrees" data-goal="hdg" data-by="30"></button></div>
-      <svg id="glass" viewBox="0 0 600 600" role="img" aria-label="Flight display with simulated data"></svg>
+      <svg id="glass" class="zero" viewBox="0 0 600 600" role="img" aria-label="Flight display with simulated data"></svg>
       <div class="keys r"><button aria-label="Climb 1000 feet" data-goal="alt" data-by="1000"></button><button aria-label="Descend 1000 feet" data-goal="alt" data-by="-1000"></button><button aria-label="Colour" aria-pressed="false" data-set="col"></button><button aria-label="Pause motion" aria-pressed="false" data-set="hold"></button></div>
-      <div class="keys f"><button aria-label="Regular weight" aria-pressed="false" data-set="reg"></button><button aria-label="Bold weight" aria-pressed="true" data-set="bold"></button><button aria-label="Slashed zero" aria-pressed="false" data-set="zero"></button><button aria-label="Reset flight" data-reset></button></div>
+      <div class="keys f"><button aria-label="Regular weight" aria-pressed="false" data-set="reg"></button><button aria-label="Bold weight" aria-pressed="true" data-set="bold"></button><button aria-label="Slashed zero" aria-pressed="true" data-set="zero"></button><button aria-label="Reset flight" data-reset></button></div>
     </div>
     <div>
       <p class="pairs"><span>0O</span> <span>1I</span> <span>2Z</span> <span>5S</span> <span>8B</span></p>
-      <p>Pairs that get misread on a dim screen. Regular thins out at readout sizes, so use Bold on glass. Turn on the slashed zero when 0 and O can share a field.</p>
+      <p>Pairs that get misread on a dim screen. Regular thins out at readout sizes, so use Bold on glass. The zero is slashed so it never passes for an O; style set ss01 brings back the plain one.</p>
       <table class="radio">
         <tr><th scope="row">Tower</th><td>118.275</td></tr>
         <tr><th scope="row">Transponder</th><td>4621</td></tr>
@@ -264,7 +264,7 @@ footer { border-top: 2px solid var(--ink); padding: 2rem var(--pad); display: fl
 
 <form class="bar" aria-label="Type settings" autocomplete="off">
   <label><input type="checkbox" id="liga" checked> Ligatures</label>
-  <label><input type="checkbox" id="zero"> Slashed zero</label>
+  <label><input type="checkbox" id="zero" checked> Slashed zero</label>
   <label><input type="checkbox" id="thin"> Regular weight</label>
 </form>
 

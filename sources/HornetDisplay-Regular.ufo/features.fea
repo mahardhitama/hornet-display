@@ -412,3 +412,7 @@ feature calt {
 feature zero {
   sub zero by zero.zero;
 } zero;
+
+feature ss01 {
+  sub zero.zero by zero;
+} ss01;
