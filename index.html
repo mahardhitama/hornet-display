@@ -49,18 +49,41 @@ svg text { font-family: inherit; }
 .title a.get + a.get { border-left-color: var(--film); }
 .title a.get:hover { background: var(--pencil); }
 
-/* Drawing */
-.plate { border: 2px solid var(--ink); overflow-x: auto; }
-.plate svg { display: block; width: 100%; min-width: 62rem; height: auto; }
-.part { fill: none; stroke: var(--ink); stroke-width: .7; }
-.thin { fill: none; stroke: var(--ink); stroke-width: .25; }
-.axis { fill: none; stroke: var(--ink); stroke-width: .25; stroke-dasharray: 9 1.5 1.5 1.5; }
-.d { fill: none; stroke: var(--pencil); stroke-width: .3; }
-.d.a { marker-start: url(#tip); marker-end: url(#tip); }
-.d.b { marker-start: url(#tip); }
-.plate text { font-size: 5px; fill: var(--ink); font-weight: 700; }
-.plate .r { fill: var(--pencil); }
-.heights { margin-top: 5rem; }
+/* Blueprint */
+.blue { --blue: #0f3b76; --line: #eef5ff; --faint: #a9ccf7; background: var(--blue); color: var(--line); padding-inline: 0; }
+.blue ::selection { background: var(--line); color: var(--blue); }
+.blue > .intro, .tools, .credit { padding-inline: var(--pad); }
+.blue > * { max-width: none; }
+.tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.tools button { appearance: none; font: inherit; line-height: 1.3; color: inherit; background: none; border: 1px solid var(--faint); padding: .55rem .9rem; min-height: 2.75rem; cursor: pointer; }
+.tools button:hover { background: #1d4f93; }
+.tools button[aria-pressed="true"] { background: var(--line); color: var(--blue); }
+#fold { margin-left: auto; border-width: 2px; }
+.blueprint { border-block: 2px solid var(--line); overflow-x: auto; }
+.credit { margin-top: 1.25rem; }
+#jet { display: block; width: 100%; min-width: 72rem; height: auto; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+#jet path { fill: none; stroke: var(--line); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#jet marker path { fill: context-stroke; stroke: none; }
+#jet .f { fill: var(--blue); stroke-width: 2; }
+#jet .on path { stroke: var(--blue); }
+#jet .on .f { fill: var(--line); }
+#jet .on > path.f, #jet .on g > path.f { stroke: var(--line); }
+#jet .on > path:not(.f) { stroke-width: 1.5; }
+#jet .gridline { stroke: #2a5a98; stroke-width: 1; }
+#jet .metre { pointer-events: none; }
+#jet .axis { stroke: var(--faint); stroke-width: 1; stroke-dasharray: 18 4 4 4; }
+#jet .ground { stroke-width: 2; }
+#jet .dims path, #jet .sheetnote path { stroke: var(--faint); stroke-width: 1; }
+#jet .dims .a { marker-start: url(#tip); marker-end: url(#tip); }
+#jet text { fill: var(--line); font-size: 24px; font-weight: 700; }
+#jet .dims text { fill: var(--faint); text-anchor: middle; }
+#jet text.big { font-size: 46px; font-weight: 400; }
+#jet .dims, #jet .sheetnote, #info, #cross, #rule { pointer-events: none; }
+#jet .shut, #jet.folded .open, #jet.folded .rail, #jet .out-s { display: none; }
+#jet.folded .shut, #jet.folded .out-s, #jet.turning .out-s { display: inline; }
+#cross path { stroke: #ffd36b; stroke-width: 1; }
+#jet #cross text, #jet #rule text { fill: #ffd36b; paint-order: stroke; stroke: var(--blue); stroke-width: 8px; }
+#rule path { stroke: #ffd36b; stroke-width: 2; marker-start: url(#tip); marker-end: url(#tip); }
 .heights > p { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: baseline; border-top: 1px solid var(--rule); padding: .5rem 0; }
 .heights > p span { white-space: nowrap; overflow: hidden; font-size: calc(var(--h) * 1mm / .7); line-height: 1.3; }
 .heights .reg { font-weight: 400; }
@@ -187,41 +210,76 @@ footer { border-top: 2px solid var(--ink); padding: 2rem var(--pad); display: fl
   </div>
 </section>
 
-<section id="drawing">
+<section id="drawing" class="blue">
   <div class="intro">
     <h2>Technical drawing</h2>
-    <p>Every letter is a line of constant thickness, like the part it describes. Figures share one width, so tolerances stack in columns. The degree, plus-minus, diameter and multiply signs are all in the font.</p>
+    <p>Every letter is a line of constant thickness, like the aircraft it describes. Point at a part to find it in all three views. Drag with a mouse to measure in metres.</p>
   </div>
-  <div class="plate" tabindex="0" role="group" aria-label="Example drawing, scrolls sideways on small screens">
-  <svg viewBox="0 0 400 300" role="img" aria-label="Dimensioned front and side views of a cockpit display bezel, 170 millimetres square with 16 keys">
-    <defs><marker id="tip" viewBox="0 0 12 6" refX="12" refY="3" markerWidth="10" markerHeight="5" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0 0L12 3L0 6z" fill="#a82c0a"/></marker>
-    <g id="row"><rect x="-47.25" y="-72" width="12" height="8"/><rect x="-19.75" y="-72" width="12" height="8"/><rect x="7.75" y="-72" width="12" height="8"/><rect x="35.25" y="-72" width="12" height="8"/></g></defs>
-    <g class="part">
-      <path d="M62 40H208L220 52V198L208 210H62L50 198V52z"/><path d="M80 70H190V180H80z"/>
-      <g transform="translate(135 125)"><use href="#row"/><use href="#row" transform="rotate(90)"/><use href="#row" transform="rotate(180)"/><use href="#row" transform="rotate(270)"/></g>
-      <circle cx="61" cy="51" r="2.25"/><path class="thin" d="M56 51h10M61 46v10"/><circle cx="61" cy="199" r="2.25"/><path class="thin" d="M56 199h10M61 194v10"/><circle cx="209" cy="51" r="2.25"/><path class="thin" d="M204 51h10M209 46v10"/><circle cx="209" cy="199" r="2.25"/><path class="thin" d="M204 199h10M209 194v10"/>
-      <path d="M280 40H294V210H280zM280 52H294M280 198H294M294 60H364V190H294M364 105H372V145H364"/><rect x="277" y="77.75" width="3" height="12"/><rect x="277" y="105.25" width="3" height="12"/><rect x="277" y="132.75" width="3" height="12"/><rect x="277" y="160.25" width="3" height="12"/>
-    </g>
-    <path class="axis" d="M135 34V216M44 125H226M271 125H380"/>
+  <div class="tools" role="group" aria-label="Aircraft parts">
+    <button data-pick="nose">Radome</button><button data-pick="canopy">Cockpit</button><button data-pick="body">Fuselage</button><button data-pick="lex">Wing root extension</button><button data-pick="wing">Wings</button><button data-pick="engine">Engines</button><button data-pick="fin">Fins</button><button data-pick="tail">Tailplanes</button><button data-pick="gear">Landing gear</button>
+    <button id="fold" aria-pressed="false">Fold wings</button>
+  </div>
+  <div class="blueprint" tabindex="0" role="group" aria-label="Aircraft drawing, scrolls sideways on small screens">
+  <svg id="jet" viewBox="-130 -60 2060 1230" role="group" aria-label="Plan, front and side views of the F/A-18 Hornet, with dimensions in metres">
+    <defs><marker id="tip" viewBox="0 0 12 6" refX="12" refY="3" markerWidth="12" markerHeight="6" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0 0L12 3L0 6z" fill="context-stroke" stroke="none"/></marker>
+    <pattern id="metre" x="604" y="1060" width="69.9" height="69.9" patternUnits="userSpaceOnUse"><path d="M69.9 0H0V69.9" class="gridline"/></pattern></defs>
+    <rect class="metre" x="-130" y="-60" width="2060" height="1230" fill="url(#metre)"/>
+    <path class="axis" d="M-20 512H1215M1311 -10V385"/>
+    <g data-half="translate(0 1024) scale(1 -1)">
+<g data-part="tail"><path class="f" d="M86 450L17 332C5 310 14 294 34 290H80L255 432z"/></g>
+<g data-part="wing"><path class="f" d="M318 246L315.6 440H605V414H590L505.7 246z"/><path d="M365 246L380 431H402L378 246M461 244L528 414H590M528 414V437M398 336H410L415 368H402zM318 246H505.7"/><path class="f" d="M376 238Q380 231.5 402 231.5H459Q480 232 485 238Q480 244 459 244H402Q380 244 376 238zM402 231.5V244M459 231.5V244"/><g class="out-p"><path class="f" d="M319.5 116L318 246H505.7L445 125Q458 123 461 116z"/><path d="M320 123H355L365 246M362 116L378 246M445 125H414L457 231H498"/><path class="f" d="M310 108H505Q514 109 514 112Q513 116 505 116.5H319z"/></g></g>
+<g data-part="body"><path class="f" d="M152 512V442.5L380 443L628 438V474H962Q1020 475 1084 480V512"/><path d="M113 509L600 479Q680 475 742 475L800 473.5H830Q900 474 962 479M503 463H656M503 470L830 473.5M152 479H266V489H282V497H266V512M709 475V512M386 443L628 438"/></g>
+<g data-part="lex"><path class="f" d="M605 414C680 414 720 445 810 445H823C900 445 962 458 962 479Q900 474 830 473.5L605 471z"/><path d="M605 414V471M823 445V473.5M589 424H601V433H589zM589 444H605V457H589z"/></g>
+<g data-part="engine"><path class="f" d="M152 512V442.5Q125 442 97 449L52 461.5V496Q72 510 97 512"/><path d="M97 449V512M113 446V512M52 465L97 455M52 470L97 467M52 479H97M52 488L97 493M52 495L97 507M129 468H135V489H129z"/></g>
+<g data-part="fin"><path class="f" d="M158 387H243L385 436C386 440 370 447 320 448.5Q260 450 195 448z"/><path d="M225 387L356 445M174 411H201L237 448"/></g>
+<g data-part="canopy"><path class="f" d="M728 512V491L742 475L927 477L974 499.5V512"/><path d="M735 512C735 492 760 486.5 800 486.5H878Q886 492 887 512M884 485.5C930 486 965 500 965 512M884 485.5Q893 494 893 512"/></g>
+<g data-part="nose"><path class="f" d="M1084 512V480Q1165 490 1204.5 512"/><path d="M1084 490H1090Q1101 494 1101 512"/></g>
+</g>
+    <g data-half="translate(2622 0) scale(-1 1)">
+<g data-part="tail"><path class="f" d="M1088 209L1228 202V211H1100z"/></g>
+<g data-part="engine"><path class="f" d="M1311 195H1230Q1224 225 1232 240Q1240 252 1250 259Q1265 268 1290 258L1300 256H1311"/><path d="M1233 222C1232 208 1245 202 1259 207L1272 240Q1266 252 1255 252C1240 250 1235 236 1233 222M1265 187Q1255 195 1262 215Q1268 235 1281 247L1287 241Q1270 225 1266 185"/></g>
+<g data-part="fin"><path class="f" d="M1188 15Q1190 12 1192 16L1247 171L1238 174z"/></g>
+<g data-part="wing"><path class="f" d="M1045 194.8L1212 184L1218 193.5L1045 201.7z"/><path d="M1045 196.5L1214 189"/><g class="out-f"><path class="f" d="M1045 194.8L918 203V207L1045 201.7zM918 203H914V200H906V212H914V207H918"/></g></g>
+<g data-part="body"><path class="f" d="M1283 135Q1268 150 1267 170V205Q1275 240 1311 249"/></g>
+<g data-part="lex"><path class="f" d="M1212 184Q1245 168 1275 167Q1284 168 1281 173Q1255 176 1230 194L1218 193z"/></g>
+<g data-part="canopy"><path class="f" d="M1311 107C1290 107 1281 122 1281 140Q1282 152 1290 160L1300 165.5H1311"/><path d="M1290 160Q1300 156 1311 156"/></g>
+<g data-part="nose"><path class="f" d="M1311 175.5C1292 176 1278 190 1278 211C1278 230 1293 245 1311 245"/><path d="M1294 181L1301 184H1311M1309 222H1311"/></g>
+<g data-part="gear"><path class="f" d="M1193 304a10.5 10.5 0 0 1 21 0V334.5a10.5 10.5 0 0 1 -21 0zM1289 318a7.5 7.5 0 0 1 15 0V337.5a7.5 7.5 0 0 1 -15 0z"/></g>
+</g>
     <g>
-      <path class="d" d="M61 46V22M209 46V22M46 40H28M46 210H28M50 202V240M220 202V240M203 83.75H240M203 111.25H240M280 214V240M294 214V228M364 194V240"/>
-      <path class="d a" d="M61 26H209"/><path class="d a" d="M32 40V210"/><path class="d a" d="M50 236H220"/><path class="d a" d="M236 83.75V111.25"/>
-      <path class="d a" d="M80 160H190"/><path class="d a" d="M294 224H364"/><path class="d a" d="M280 236H364"/>
-      <path class="d b" d="M280 224H262"/>
-      <path class="d b" d="M210.6 49.4L230 22H234"/><path class="d b" d="M56 204L42 226H39"/>
-      <g class="r"><text x="135" y="23.5" text-anchor="middle">148 ±0.1</text><text x="135" y="233.5" text-anchor="middle">170 ±0.2</text>
-      <text transform="translate(29.5 125) rotate(-90)" text-anchor="middle">170 ±0.2</text><text x="135" y="157.5" text-anchor="middle">110 ±0.1</text>
-      <text x="239" y="99.2">3× 27.5</text><text x="329" y="221.5" text-anchor="middle">70</text><text x="322" y="233.5" text-anchor="middle">84 ±0.3</text>
-      <text x="261" y="225.7" text-anchor="end">14</text><text x="236" y="23.7">4× Ø4.5 through</text><text x="38" y="227.7" text-anchor="end">4× 12×45°</text></g>
+<g data-part="body"><path class="f" d="M726 899L845 873L930 868L1076 846L1200 846.5L1438 862L1612 883L1658 886V960L1500 971Q1480 976 1460 976H1240L1222 967L1166 960L726 964.5z"/><path d="M726 926H911M752 929H774V941H752zM793 926V909H812V926M797 942.5a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M911 962V912.5H1130V955H911M999 912.5V955M835 874Q838 882 865 882C930 880 1060 862 1180 859Q1260 858 1430 868M1085 846L1069 866M1101 846V864M1203 883L1425 875M1266 944H1443M1443 958V941H1460V958M1460 952.5H1560L1658 945M1576 952V966M1565 890V921L1595 928M1222 965Q1222 958 1245 958H1460Q1500 960 1502 967Q1500 972 1490 973M1237 970Q1238 965 1256 965H1460Q1490 966 1494 971"/></g>
+<g data-part="engine"><path class="f" d="M1658 886L1714 892Q1745 899 1759 908V941Q1740 950 1698 957L1658 960z"/><path d="M1698 890V957M1714 892V954M1714 897L1759 909M1714 911L1759 915.5M1714 937L1759 933M1714 949L1759 939"/></g>
+<g data-part="engine"><path class="f" d="M1166 913H1266V958H1245Q1222 958 1222 967L1166 960z"/><path d="M1203 913V964M1222 915V967"/></g>
+<g data-part="tail"><path class="f" d="M1550 930Q1700 922 1799 928Q1700 935 1550 930z"/></g>
+<g data-part="fin"><path class="f" d="M1438 862L1568.5 729.5H1653L1610 887.5Q1530 892 1480 892Q1416 890 1417 882.5z"/><path d="M1581 730L1450 885M1609 886H1570L1614 780H1639"/></g>
+<g data-part="lex"><path class="f" d="M847 894Q880 886 983 885.5L1203 883V913L1166 912Q1080 908 983 899.5Q870 902 847 894z"/><path d="M983 885.5V899.5"/></g>
+<g data-part="wing"><path class="f" d="M1221 908Q1290 897 1340 897Q1420 897 1498 905L1492 920L1355 924z"/><path d="M1281 898L1387 924M1428 900L1450 921M1437 909L1495 913"/><path class="f rail" d="M1303 926L1497 920.5Q1503 924 1498 928L1303 934Q1290 930 1303 926z"/><g class="out-s"></g></g>
+<g data-part="canopy"><path class="f" d="M845 873L917 834Q940 824 957 824Q975 824 990 828L1076 846Q1010 850 995 856Q960 868 934 872L928 872Q900 876 870 877Q850 877 845 873z"/><path d="M917 834L928 872M922 833L934 872"/></g>
+<g data-part="nose"><path class="f" d="M726 899Q665 912 607 938Q600 942 607 946Q650 964 726 964.5z"/></g>
+<g data-part="gear"><path class="f" d="M973.5 1041.5a18.5 18.5 0 1 0 37 0a18.5 18.5 0 1 0 -37 0M1352 1034a26 26 0 1 0 52 0a26 26 0 1 0 -52 0"/><path d="M988 1041.5H996M1374 1034H1382"/></g>
+</g>
+    <path class="ground" d="M853 1060H1499M1150 345H1472"/>
+    <g class="dims">
+      <path d="M0 290H-36M0 734H-36M604 955V1144M1799 940V1144M992 1066V1100M1378 1066V1100M1665 729.5H1852M1510 1060H1852M1203.5 351V390M1418.5 351V390" class="ext"/>
+      <g class="open"><path class="ext" d="M300 108H-86M300 916H-86"/><path class="a" d="M-76 108V916"/><text transform="translate(-84 512) rotate(-90)">11.43</text></g>
+      <path class="a" d="M-26 290V734"/><text transform="translate(-34 640) rotate(-90)">6.58</text>
+      <path class="a" d="M604 1134H1799"/><text x="1201" y="1126">17.07</text>
+      <path class="a" d="M992 1090H1378"/><text x="1185" y="1083">5.42</text>
+      <path class="a" d="M1842 729.5V1060"/><text transform="translate(1834 895) rotate(-90)">4.66</text>
+      <path class="a" d="M1203.5 380H1418.5"/><text x="1311" y="373">3.11</text>
+      <g class="shut"><path class="ext" d="M1018 60V428M1604 60V428"/><path class="a" d="M1018 418H1604"/><text x="1311" y="411">8.38 folded</text></g>
     </g>
-    <path class="thin" d="M236 27H270V35H236zM244 27V35M262 27V35M240 28.5V33.5M237.5 31H242.5M294 50H306M306 46H314V54H306z"/><circle class="thin" cx="240" cy="31" r="1.7"/>
-    <text x="253" y="32.7" text-anchor="middle">Ø0.2</text><text x="266" y="32.7" text-anchor="middle">A</text><text x="310" y="51.7" text-anchor="middle">A</text>
-    <path d="M294 47.5L298 50L294 52.5z" fill="#10211f"/>
-    <g><text x="10" y="259">1. Dimensions in millimetres</text><text x="10" y="267">2. Unmarked tolerance ±0.5, angles ±1°</text><text x="10" y="275">3. Break sharp edges 0.2 to 0.4</text><text x="10" y="283">4. Surface Ra 1.6 µm, black anodise</text></g>
-    <path class="part" d="M240 250H392V292H240zM240 271H392M316 271V292M354 271V292"/>
-    <text x="245" y="264" style="font-size:9px;font-weight:400">Display bezel</text><text x="245" y="283.5">AL 6061-T6</text><text x="320" y="283.5">Rev B</text><text x="358" y="283.5">Example</text>
-  </svg></div>
+    <g class="sheetnote"><path d="M-100 1000H500V1140H-100zM-100 1062H500M130 1062V1140M320 1062V1140"/>
+      <text x="-82" y="1042" class="big">F/A-18 Hornet</text><text x="-82" y="1092">Units</text><text x="-82" y="1122">Metres</text><text x="148" y="1092">Grid</text><text x="148" y="1122">1 metre</text><text x="338" y="1092">Traced</text><text x="338" y="1122">EG-0037</text></g>
+    <g id="info" role="status"></g>
+    <g id="cross"></g>
+    <g id="rule"></g>
+  </svg>
+  </div>
+  <p class="credit">Outline traced from <a href="https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%86%D0%B8%D0%B8_F_A_18_hornet.gif">NASA drawing EG-0037</a>, public domain. Dimensions are published nominal figures. Measurements are read off the tracing, so allow a few per cent.</p>
+</section>
 
+<section>
   <div class="heights">
     <div class="intro"><h2>Lettering heights</h2><p>Sizes below follow the ISO 3098 series, measured on the capital. Bold draws its line at 1/10.5 of the height, close to the standard’s 1/10 for type B lettering. Regular is half that, for large titles.</p></div>
     <p><b>2.5 mm</b><span style="--h:2.5">Torque M6 screws to 9.5 ±0.5 N·m, then mark with paint</span></p>
@@ -237,7 +295,7 @@ footer { border-top: 2px solid var(--ink); padding: 2rem var(--pad); display: fl
 <section class="cockpit" id="avionics">
   <div class="intro">
     <h2>Avionics</h2>
-    <p>The letterforms come from the green displays of the F/A-18 Hornet. This is the bezel from the drawing above, switched on. Press the keys to change page, speed, altitude and heading.</p>
+    <p>The letterforms come from the green displays of the F/A-18 Hornet. This one shows the aircraft above in flight. Press the keys to change page, speed, altitude and heading.</p>
   </div>
   <div class="fly">
     <div class="ddi" role="group" aria-label="Simulated cockpit display">
@@ -276,7 +334,7 @@ footer { border-top: 2px solid var(--ink); padding: 2rem var(--pad); display: fl
   <div class="edit try">
     <figure><figcaption>flight.js, the code flying the display above</figcaption><pre id="source" tabindex="0" aria-label="JavaScript source"></pre></figure>
     <div class="side">
-      <figure><figcaption>bezel.nc, drilling its four holes</figcaption><pre tabindex="0" aria-label="G-code sample">%
+      <figure><figcaption>bezel.nc, example G-code for a display bezel</figcaption><pre tabindex="0" aria-label="G-code sample">%
 <span class="k">O1042</span> <span class="o">(DISPLAY BEZEL)</span>
 G21 G17 G40 G80 G90
 <span class="k">T3 M06</span> <span class="o">(DRILL 4.5)</span>
@@ -386,10 +444,110 @@ const ligatures = "-> --> <- <-- <-> <--> => ==> <== <=> <==> == === != !== <= >
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text ?? "", className: cls ?? "" });
 
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Blueprint, in the pixels of the NASA drawing
+const jet = $("jet"), SCALE = 69.9;
+const facts = {
+  "": ["General arrangement", "Single seat, twin engine", "carrier-based strike fighter"],
+  nose: ["Radome", "Covers the APG-65 radar"],
+  canopy: ["Cockpit", "One seat", "Home of the display below"],
+  body: ["Fuselage", "Length 17.07 m", "Height 4.66 m to the fin tips"],
+  lex: ["Wing root extension", "Runs from wing to windscreen", "Adds lift at high angles", "of attack"],
+  wing: ["Wings", "Span 11.43 m without missiles", "Folded 8.38 m", "Area 37.16 m²"],
+  engine: ["Engines", "Two F404 turbofans", "About 71 kN each with", "afterburner"],
+  fin: ["Fins", "Two, canted outward 20°", "Set forward of the tailplanes"],
+  tail: ["Tailplanes", "Span 6.58 m", "All-moving, for pitch and roll"],
+  gear: ["Landing gear", "Track 3.11 m", "Wheelbase 5.42 m"],
+};
+jet.querySelector(".out-s").append(...[...jet.querySelector(".out-p").children].map(p => p.cloneNode()));
+for (const half of jet.querySelectorAll("[data-half]")) {
+  const other = half.cloneNode(true);
+  other.setAttribute("transform", half.dataset.half);
+  half.after(other);
+}
+let picked = "", shown;
+function show(part) {
+  if (part === shown) return;
+  shown = part;
+  for (const g of jet.querySelectorAll("[data-part]")) g.classList.toggle("on", g.dataset.part === part);
+  $("info").innerHTML = facts[part].map((line, i) => `<text x="1225" y="${i ? 545 + i * 36 : 535}"${i ? "" : ' class="big"'}>${line}</text>`).join("");
+}
+function pick(part) {
+  picked = part === picked ? "" : part;
+  for (const b of document.querySelectorAll("[data-pick]")) b.setAttribute("aria-pressed", b.dataset.pick === picked);
+  show(picked);
+}
+pick("");
+document.querySelector(".tools").addEventListener("click", ({ target }) => target.dataset.pick && pick(target.dataset.pick));
+
+// One angle drives the outer wing panels in every view
+let angle = 0, foldRun = 0;
+function setFold(deg) {
+  angle = deg;
+  const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  for (const g of jet.querySelectorAll(".out-p")) g.setAttribute("transform", `matrix(1 0 0 ${c} 0 ${246 * (1 - c)})`);
+  for (const g of jet.querySelectorAll(".out-f")) g.setAttribute("transform", `rotate(${deg} 1045 195)`);
+  jet.querySelector(".out-s").setAttribute("transform", `matrix(-1 0 0 ${s} 1808.5 ${910 - 246 * s})`);
+  jet.classList.toggle("turning", deg > 0);
+}
+$("fold").addEventListener("click", () => {
+  const folded = jet.classList.toggle("folded"), from = angle, to = folded ? 82 : 0, run = ++foldRun, t0 = performance.now();
+  $("fold").setAttribute("aria-pressed", folded);
+  if (calm) return setFold(to);
+  (function turn(t) {
+    if (run !== foldRun) return;
+    const k = clamp((t - t0) / 1400, 0, 1);
+    setFold(from + (to - from) * (1 - (1 - k) ** 4));
+    if (k < 1) requestAnimationFrame(turn);
+  })(t0);
+});
+
+const metres = px => (Math.abs(px) / SCALE).toFixed(1) + " m";
+const label = (x, y, s, at = "start") => `<text x="${x}" y="${y}" text-anchor="${at}">${s}</text>`;
+const point = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(jet.getScreenCTM().inverse());
+// Carry the pointer's position across to the other two views
+function cross({ x, y }) {
+  let long, wide, high;
+  if (x > 0 && x < 1215 && y > 100 && y < 925 && !(x > 890 && y < 345) && !(x > 600 && y > 725)) { long = 1204.5 - x; wide = 512 - y; }
+  else if (x > 895 && x < 1727 && y > 5 && y < 346) { wide = x - 1311; high = 345 - y; }
+  else if (x > 595 && x < 1805 && y > 725 && y < 1061) { long = x - 604; high = 1060 - y; }
+  else return $("cross").innerHTML = "";
+  let d = "", t = "";
+  if (long != null) { d += `M${1204.5 - long} 95V930M${604 + long} 720V1066`; t += label(1210.5 - long, 92, metres(long) + " from nose"); }
+  if (wide != null) { d += `M0 ${512 - wide}H1215M${1311 + wide} 0V352`; t += label(1317 + wide, -8, metres(wide) + " off centre"); }
+  if (high != null) { d += `M895 ${345 - high}H1727M595 ${1060 - high}H1808`; t += label(592, 1052 - high, metres(high) + " up", "end"); }
+  $("cross").innerHTML = `<path d="${d}"/>${t}`;
+}
+let from = null, moved = false;
+jet.addEventListener("pointerdown", e => {
+  if (e.pointerType !== "mouse" || e.button) return;
+  from = point(e); moved = false;
+  jet.setPointerCapture(e.pointerId);
+});
+jet.addEventListener("pointermove", e => {
+  const p = point(e);
+  cross(p);
+  if (!from) return show(e.target.closest("[data-part]")?.dataset.part ?? picked);
+  const dx = p.x - from.x, dy = p.y - from.y, size = Math.hypot(dx, dy);
+  if (size < 8 && !moved) return;
+  moved = true;
+  $("cross").innerHTML = "";
+  $("rule").innerHTML = `<path d="M${from.x} ${from.y}L${p.x} ${p.y}"/>` + label((p.x + from.x) / 2 + 12, (p.y + from.y) / 2 - 12, metres(size));
+});
+jet.addEventListener("pointerup", () => from = null);
+jet.addEventListener("pointercancel", () => from = null);
+jet.addEventListener("pointerleave", () => { $("cross").innerHTML = ""; show(picked); });
+jet.addEventListener("click", e => {
+  if (moved) return moved = false;
+  $("rule").innerHTML = "";
+  const part = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-part]")?.dataset.part;
+  if (part) pick(part); else if (picked) pick(picked);
+});
+
 // Display
 const start = { now: { ...now }, goal: { ...goal } };
 const glass = $("glass");
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let page = "HUD", hold = calm, auto = !calm, last = 0, seen = false;
 const pad = (n, w) => String(Math.round(n)).padStart(w, "0");
 const T = (x, y, s, cls = "", at = "middle", size = 22) => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${at}" font-size="${size}">${s}</text>`;
