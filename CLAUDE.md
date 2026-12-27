@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Hornet Display is a monospaced display typeface in two weights, Regular and Bold (MIT licensed). The repository holds glyph outlines in `svg/`, editable UFO masters in `sources/` and the compiled fonts (`HornetDisplay-{Regular,Bold}.{ttf,woff,woff2}`) in the root. `specimen.html` is a standalone specimen built around technical drawing, avionics and programming, and loads the WOFF2 files next to it. Its `<script id="flight">` both drives the cockpit display and is printed on the page as the code sample. There is no linter, test suite or package manifest.
+Hornet Display is a monospaced display typeface in two weights, Regular and Bold (MIT licensed). The repository holds glyph outlines in `svg/`, editable UFO masters in `sources/` and the compiled fonts (`HornetDisplay-{Regular,Bold}.{ttf,woff,woff2}`) in the root. `index.html` is a standalone specimen built around technical drawing, avionics and programming, and loads the WOFF2 files next to it. Its `<script id="flight">` both drives the cockpit display and is printed on the page as the code sample. There is no linter, test suite or package manifest.
 
 ## How SVGs, sources and fonts relate
 
@@ -13,7 +13,7 @@ pip install 'fonttools[woff]' shapely ufoLib2
 python sources/build_glyphs.py
 ```
 
-Edit those glyphs in the script, not in the UFOs, or the next run overwrites the change. After adding characters or ligatures, also add them to the `groups` and `ligatures` lists and the counts in `specimen.html`.
+Edit those glyphs in the script, not in the UFOs, or the next run overwrites the change. After adding characters or ligatures, also add them to the `groups` and `ligatures` lists and the counts in `index.html`.
 
 The UFOs in `sources/` are a reconstruction made from the SVGs and TTFs, not the original project: one UFO per weight plus a designspace file, which FontLab can open. Editing an SVG does not change the sources or the fonts. A glyph change is complete only when the SVG, the UFO and the TTF, WOFF and WOFF2 files for that weight have all been updated; if they cannot be, say so.
 
