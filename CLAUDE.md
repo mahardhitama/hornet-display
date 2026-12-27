@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Hornet Display is a monospaced display typeface in two weights, Regular and Bold (MIT licensed). The repository holds glyph outlines in `svg/`, editable UFO masters in `sources/` and the compiled fonts (`HornetDisplay-{Regular,Bold}.{ttf,woff,woff2}`) in the root. `specimen.html` is a standalone character sheet that loads the WOFF2 files next to it. There is no linter, test suite or package manifest.
+Hornet Display is a monospaced display typeface in two weights, Regular and Bold (MIT licensed). The repository holds glyph outlines in `svg/`, editable UFO masters in `sources/` and the compiled fonts (`HornetDisplay-{Regular,Bold}.{ttf,woff,woff2}`) in the root. `specimen.html` is a standalone specimen built around technical drawing, avionics and programming, and loads the WOFF2 files next to it. Its `<script id="flight">` both drives the cockpit display and is printed on the page as the code sample. There is no linter, test suite or package manifest.
 
 ## How SVGs, sources and fonts relate
 

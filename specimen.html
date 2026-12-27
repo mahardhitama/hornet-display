@@ -3,210 +3,372 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
 <title>Hornet Display specimen</title>
-<meta name="description" content="Character sheet and sample text for Hornet Display, an open-source monospaced display typeface.">
+<meta name="description" content="Hornet Display, an open-source monospaced typeface for technical drawing, avionics and programming.">
+<link rel="preload" href="HornetDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="HornetDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Hornet Display"; src: url("HornetDisplay-Regular.woff2") format("woff2"), url("HornetDisplay-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Hornet Display"; src: url("HornetDisplay-Bold.woff2") format("woff2"), url("HornetDisplay-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
-:root { color-scheme: dark; --bg: #14120d; --panel: #1c1912; --line: #3a3424; --fg: #ece6d6; --dim: #a89f88; --hot: #ffc21a; --warm: #ff9447; }
+:root {
+  color-scheme: light;
+  --film: #dfe8e4; --ink: #10211f; --pencil: #a82c0a; --rule: #7d918c;
+  --panel: #929c9d; --unit: #1a1e1f; --glass: #020604; --beam: #35e52c;
+  --desk: #0b2e35; --desk-line: #2f5c64; --desk-fg: #e2efed; --desk-dim: #93b5b6; --amber: #ffbe3d; --sky: #7fdcf0;
+  --pad: clamp(1rem, 4vw, 4rem);
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1.125rem/1.7 "Hornet Display", ui-monospace, monospace; }
-body:has(#bold:checked) .specimen { font-weight: 700; }
-body:has(#zero:checked) .specimen { font-feature-settings: "zero"; }
-body:has(#liga:not(:checked)) .specimen { font-variant-ligatures: none; }
-a { color: inherit; text-underline-offset: .3em; text-decoration-color: var(--hot); }
-a:hover { color: var(--hot); }
-:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
-em, .n { font-style: normal; color: var(--hot); }
-section { border-top: 1px solid var(--line); padding: clamp(3.5rem, 9vw, 7rem) clamp(1rem, 4vw, 4rem); }
-section > * { max-width: 78rem; margin-inline: auto; }
-h1, h2, h3, p, figure, dl, dd { margin: 0; }
-h2 { font-weight: 400; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.1; margin-bottom: 1.5rem; text-wrap: balance; }
-h3 { font-weight: 400; font-size: 1rem; color: var(--dim); margin: 2.5rem 0 .75rem; }
-.lede { max-width: 60ch; margin: 0 auto 0 max(0px, (100% - 78rem) / 2); }
+/* Regular is 1/21 of the capital height thick, too fine for text this small. */
+body { margin: 0; background: var(--film); color: var(--ink); font: 700 1.0625rem/1.65 "Hornet Display", ui-monospace, monospace; }
+::selection { background: var(--ink); color: var(--film); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+a { color: inherit; text-underline-offset: .3em; }
+a:hover { text-decoration-thickness: 3px; }
+h1, h2, h3, p, figure, dl, dd, ul { margin: 0; }
+h2 { font-weight: 400; font-size: clamp(2.25rem, 6.5vw, 5.5rem); line-height: 1.05; text-wrap: balance; }
+h3 { font-size: 1.0625rem; margin: 3rem 0 .75rem; }
+section { padding: clamp(4rem, 9vw, 8rem) var(--pad); }
+section > * { max-width: 84rem; margin-inline: auto; }
+.intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.5rem 4rem; align-items: end; margin-bottom: 3rem; }
+.intro p { max-width: 58ch; }
+svg text { font-family: inherit; }
 
-.hero { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; border: 0; padding-block: 2rem 3rem; }
-.hero h1 { align-self: center; text-align: center; font-weight: 400; font-size: min(24vw, 21rem); line-height: 1; }
-.hero h1 span { display: block; font-size: .857em; }
-.hero h1 span:first-child { font-size: 1em; }
-.links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; justify-content: center; align-items: center; }
-.links .get { border: 2px solid var(--hot); padding: .7rem 1.4rem; font-weight: 700; text-decoration: none; }
-.links .get:hover { background: var(--hot); color: var(--bg); }
+/* Sheet */
+.sheet { padding: clamp(.5rem, 1.4vw, 1.25rem); }
+.frame { max-width: none; min-height: min(100svh - 2 * clamp(.5rem, 1.4vw, 1.25rem), 80vw); border: 2px solid var(--ink); display: grid; grid-template-rows: 1fr auto; }
+.frame h1 { display: grid; place-items: center; padding: 1rem var(--pad); font: inherit; min-width: 0; }
+.frame h1 svg { width: min(100%, 158svh); height: auto; display: block; overflow: visible; }
+.frame h1 .big { font-size: 1000px; font-weight: 400; fill: var(--ink); }
+.dim { stroke: var(--pencil); fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.dimtext { font-size: 78px; font-weight: 700; fill: var(--pencil); }
+.title { border-top: 2px solid var(--ink); display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(4, minmax(0, 1fr)); }
+.title > * { padding: .8rem 1.1rem; border-left: 1px solid var(--ink); display: flex; flex-direction: column; justify-content: center; }
+.title > :first-child { border-left: 0; }
+.title p { max-width: 46ch; }
+.title a.get { background: var(--ink); color: var(--film); text-decoration: none; }
+.title a.get + a.get { border-left-color: var(--film); }
+.title a.get:hover { background: var(--pencil); }
 
-.say { font-size: clamp(1.35rem, 4.2vw, 3rem); line-height: 1.6; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2.5rem; }
-.stats div { display: flex; flex-direction: column-reverse; }
-.stats dd { font-size: 4rem; line-height: 1.1; color: var(--hot); }
+/* Drawing */
+.plate { border: 2px solid var(--ink); overflow-x: auto; }
+.plate svg { display: block; width: 100%; min-width: 62rem; height: auto; }
+.part { fill: none; stroke: var(--ink); stroke-width: .7; }
+.thin { fill: none; stroke: var(--ink); stroke-width: .25; }
+.axis { fill: none; stroke: var(--ink); stroke-width: .25; stroke-dasharray: 9 1.5 1.5 1.5; }
+.d { fill: none; stroke: var(--pencil); stroke-width: .3; }
+.d.a { marker-start: url(#tip); marker-end: url(#tip); }
+.d.b { marker-start: url(#tip); }
+.plate text { font-size: 5px; fill: var(--ink); font-weight: 700; }
+.plate .r { fill: var(--pencil); }
+.heights { margin-top: 5rem; }
+.heights > p { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: baseline; border-top: 1px solid var(--rule); padding: .5rem 0; }
+.heights > p span { white-space: nowrap; overflow: hidden; font-size: calc(var(--h) * 1mm / .7); line-height: 1.3; }
+.heights .reg { font-weight: 400; }
 
-.bar { position: sticky; top: 0; z-index: 1; max-width: none; margin: 0; background: var(--bg); border-block: 1px solid var(--line); padding: .75rem clamp(1rem, 4vw, 4rem); display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+/* Cockpit */
+.cockpit { background: var(--panel); color: #0b1011; }
+.fly { display: grid; grid-template-columns: minmax(0, 46rem) minmax(0, 1fr); gap: 3rem clamp(2rem, 5vw, 5rem); align-items: center; }
+.ddi { --b: clamp(2.6rem, 7vw, 4.25rem); aspect-ratio: 1; display: grid; grid-template: var(--b) minmax(0, 1fr) var(--b) / var(--b) minmax(0, 1fr) var(--b); background: var(--unit); clip-path: polygon(7% 0, 93% 0, 100% 7%, 100% 93%, 93% 100%, 7% 100%, 0 93%, 0 7%); }
+.ddi > svg { grid-area: 2 / 2; width: 100%; height: 100%; background: var(--glass); }
+.keys { display: flex; }
+.keys.t { grid-area: 1 / 2; } .keys.f { grid-area: 3 / 2; }
+.keys.l { grid-area: 2 / 1; flex-direction: column; } .keys.r { grid-area: 2 / 3; flex-direction: column; }
+.keys button { flex: 1; appearance: none; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; }
+.keys button::before { content: ""; width: clamp(1.5rem, 4vw, 2.4rem); aspect-ratio: 1; background: #3b4244; border: 1px solid #6a7476; border-radius: 3px; }
+.keys button:hover::before { background: #566063; }
+.keys button:active::before { background: #0d1011; }
+.keys button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+#glass { --c: var(--beam); --g: var(--beam); --m: var(--beam); --a: var(--beam); --w: var(--beam); font-size: 22px; font-weight: 700; }
+#glass.col { --c: #54e4f7; --m: #ff83f2; --a: #ffb52e; --w: #f4faf6; }
+#glass.reg { font-weight: 400; }
+#glass.zero { font-feature-settings: "zero"; }
+#glass text { white-space: pre; fill: var(--g); }
+#glass path, #glass rect, #glass circle { stroke: var(--g); stroke-width: 2; fill: none; }
+#glass.reg path, #glass.reg rect, #glass.reg circle { stroke-width: 1.2; }
+#glass .c { fill: var(--c); } #glass .m { fill: var(--m); } #glass .a { fill: var(--a); } #glass .w { fill: var(--w); }
+#glass path.m, #glass path.c, #glass path.w { fill: none; } #glass path.m { stroke: var(--m); } #glass path.c { stroke: var(--c); } #glass path.w { stroke: var(--w); }
+#glass rect.mask { fill: var(--glass); }
+.pairs { font-weight: 400; font-size: clamp(2.75rem, 5.4vw, 4.75rem); line-height: 1.25; margin-bottom: 1.5rem; }
+.pairs span { white-space: nowrap; }
+.radio { border-collapse: collapse; width: 100%; margin-top: 2rem; }
+.radio td, .radio th { border-top: 1px solid #0b1011; padding: .45rem 0; text-align: left; font-weight: inherit; }
+.radio td { text-align: right; }
+
+/* Editor */
+.desk { background: var(--desk); color: var(--desk-fg); }
+.desk ::selection { background: var(--amber); color: var(--desk); }
+.bar { position: sticky; top: 0; z-index: 1; max-width: none; background: var(--ink); color: var(--film); padding: .7rem var(--pad); display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
 .bar label { display: inline-flex; gap: .6rem; align-items: center; cursor: pointer; min-height: 2rem; }
-.bar input { accent-color: var(--hot); width: 1.1rem; height: 1.1rem; margin: 0; }
-
-.sizes p { white-space: nowrap; overflow: hidden; line-height: 1.35; }
-.ligas { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); max-width: 78rem; padding: 0 1px 1px 0; }
-.ligas div { border: 1px solid var(--line); margin: 0 -1px -1px 0; padding: 1rem .75rem; text-align: center; }
-.ligas b { display: block; font-weight: inherit; font-size: 2.25rem; line-height: 1.4; }
-.ligas small { color: var(--dim); font-size: 1rem; font-variant-ligatures: none; font-weight: 400; }
-
-pre { margin: 0 auto; font: inherit; line-height: 1.6; background: var(--panel); border: 1px solid var(--line); padding: 1.5rem; overflow-x: auto; tab-size: 2; }
+.bar input { accent-color: var(--amber); width: 1.1rem; height: 1.1rem; margin: 0; }
+body:has(#thin:checked) .try { font-weight: 400; }
+body:has(#zero:checked) .try { font-feature-settings: "zero"; }
+body:has(#liga:not(:checked)) .try { font-variant-ligatures: none; }
+.edit { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); border: 1px solid var(--desk-line); }
+.edit figure { min-width: 0; padding: 1.5rem; }
+.edit .side { min-width: 0; border-left: 1px solid var(--desk-line); }
+.edit .side figure + figure { border-top: 1px solid var(--desk-line); }
+figcaption { color: var(--desk-dim); margin-bottom: 1rem; }
+pre { margin: 0; font: inherit; overflow-x: auto; tab-size: 2; }
 pre.box { line-height: 1.05; }
-.k { color: var(--hot); } .s { color: var(--warm); } .c { color: var(--dim); }
-.two { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); }
-.two > * { min-width: 0; margin: 0; }
+.k { color: var(--amber); } .n { color: var(--sky); } .q { color: #ffa98a; } .o { color: var(--desk-dim); }
 
-.prose { columns: 2 24rem; column-gap: 3rem; }
-.prose p { margin-bottom: 1.2rem; max-width: 62ch; }
-.langs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2rem 3rem; }
-.langs dt { color: var(--dim); font-size: 1rem; }
-.langs dd { font-size: 1.35rem; line-height: 1.6; }
-
-.sheet { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2.5rem; align-items: start; }
+/* Reference */
+.ligas { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); padding: 0 1px 1px 0; }
+.ligas div { border: 1px solid var(--rule); margin: 0 -1px -1px 0; padding: .9rem .5rem; text-align: center; }
+.ligas b { display: block; font-weight: inherit; font-size: 2.25rem; line-height: 1.4; }
+.ligas small { font-size: 1rem; font-variant-ligatures: none; font-weight: 700; color: #40544f; }
+.langs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 0 4rem; }
+.langs div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); border-top: 1px solid var(--rule); padding: .6rem 0; }
+.langs dt { color: #40544f; }
+.chart { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2.5rem; align-items: start; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.4rem, 1fr)); }
 .grid button { appearance: none; background: none; border: 1px solid transparent; color: inherit; font: inherit; font-size: 1.9rem; line-height: 1; height: 3.8rem; cursor: pointer; overflow: hidden; }
-.grid button:hover { color: var(--hot); }
-.grid button[aria-pressed="true"] { border-color: var(--hot); color: var(--hot); }
-.view { position: sticky; top: 5rem; border: 1px solid var(--line); background: var(--panel); padding: 1.25rem; }
+.grid button:hover { color: var(--pencil); }
+.grid button[aria-pressed="true"] { border-color: var(--pencil); color: var(--pencil); }
+.view { position: sticky; top: 5rem; border: 2px solid var(--ink); background: var(--film); padding: 1.25rem; }
 .view output { display: block; font-size: 11rem; line-height: 1.15; text-align: center; overflow: hidden; }
 .view p { text-align: center; }
-@media (max-width: 52rem) {
-  .sheet { grid-template-columns: minmax(0, 1fr); }
+footer { border-top: 2px solid var(--ink); padding: 2rem var(--pad); display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
+
+@media (max-width: 64rem) {
+  .fly, .edit { grid-template-columns: minmax(0, 1fr); }
+  .edit .side { border-left: 0; border-top: 1px solid var(--desk-line); }
+  .title { grid-template-columns: 1fr 1fr; }
+  .title > :first-child { grid-column: 1 / -1; }
+  .title > :not(:first-child) { border-top: 1px solid var(--ink); }
+  .title > :nth-child(even) { border-left: 0; }
+}
+@media (max-width: 46rem) {
+  .frame h1 { padding: 1rem .25rem; }
+  .dimtext { font-size: 190px; }
+  .leader { display: none; }
+  .dim { stroke-width: 1; }
+  .chart { grid-template-columns: minmax(0, 1fr); }
   .view { top: auto; bottom: 0; order: 2; display: flex; align-items: center; gap: 1.5rem; padding: .5rem 1.25rem; }
   .view output { font-size: 4rem; }
   .bar { position: static; }
+  .heights > p, .langs div { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
 <body>
 <main>
-<section class="hero">
-  <h1><span>Hornet</span><span>Display</span></h1>
-  <nav class="links" aria-label="Downloads">
-    <a class="get" href="HornetDisplay-Regular.ttf" download>Regular TTF</a>
-    <a class="get" href="HornetDisplay-Bold.ttf" download>Bold TTF</a>
-    <a href="https://github.com/0x408/hornet-display">Repository</a>
-    <a href="#characters">Characters</a>
-  </nav>
+<section class="sheet">
+  <div class="frame">
+    <h1>
+      <svg viewBox="-560 0 4980 2420" role="img" aria-label="Hornet Display">
+        <defs><marker id="arrow" viewBox="0 0 12 6" refX="12" refY="3" markerWidth="12" markerHeight="6" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0 0L12 3L0 6z" fill="#a82c0a"/></marker></defs>
+        <text class="big" x="0" y="1060">Hornet</text>
+        <text class="big" x="0" y="2110">Display</text>
+        <g class="dim">
+          <path vector-effect="non-scaling-stroke" d="M0 330V200M550 330V200M-40 360H-330M-40 1060H-330M0 2150V2330M3850 2150V2330M3340 1060H4080M3890 2110H4080"/>
+          <g marker-start="url(#arrow)" marker-end="url(#arrow)">
+            <path vector-effect="non-scaling-stroke" d="M0 235H550"/><path vector-effect="non-scaling-stroke" d="M-290 360V1060"/>
+            <path vector-effect="non-scaling-stroke" d="M0 2290H3850"/><path vector-effect="non-scaling-stroke" d="M4040 1060V2110"/>
+          </g>
+          <path class="leader" vector-effect="non-scaling-stroke" marker-start="url(#arrow)" d="M3142 380L3300 235H3400"/>
+        </g>
+        <g class="dimtext" text-anchor="middle">
+          <text x="275" y="200">550</text>
+          <text transform="translate(-325 710) rotate(-90)">700</text>
+          <text x="1925" y="2255">3850</text>
+          <text transform="translate(4005 1585) rotate(-90)">1050</text>
+          <text class="leader" x="3425" y="262" text-anchor="start">Line 33, Bold 67</text>
+        </g>
+      </svg>
+    </h1>
+    <div class="title">
+      <div><p>A monospaced typeface for technical drawing, avionics and programming. One line thickness, straight strokes, capitals only.</p></div>
+      <a class="get" href="HornetDisplay-Regular.ttf" download>Download Regular TTF</a>
+      <a class="get" href="HornetDisplay-Bold.ttf" download>Download Bold TTF</a>
+      <div>442 characters<br>48 ligatures</div>
+      <a href="https://github.com/0x408/hornet-display">Source, MIT licence</a>
+    </div>
+  </div>
 </section>
 
-<section>
-  <p class="say">Hornet Display is an <em>open-source</em>, <em>monospaced</em> typeface with one stroke width, <em>clipped corners</em> and no lowercase. Drawn for <em>headlines</em>, <em>readouts</em> and <em>code</em>.</p>
+<section id="drawing">
+  <div class="intro">
+    <h2>Technical drawing</h2>
+    <p>Every letter is a line of constant thickness, like the part it describes. Figures share one width, so tolerances stack in columns. The degree, plus-minus, diameter and multiply signs are all in the font.</p>
+  </div>
+  <div class="plate" tabindex="0" role="group" aria-label="Example drawing, scrolls sideways on small screens">
+  <svg viewBox="0 0 400 300" role="img" aria-label="Dimensioned front and side views of a cockpit display bezel, 170 millimetres square with 16 keys">
+    <defs><marker id="tip" viewBox="0 0 12 6" refX="12" refY="3" markerWidth="10" markerHeight="5" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M0 0L12 3L0 6z" fill="#a82c0a"/></marker>
+    <g id="row"><rect x="-47.25" y="-72" width="12" height="8"/><rect x="-19.75" y="-72" width="12" height="8"/><rect x="7.75" y="-72" width="12" height="8"/><rect x="35.25" y="-72" width="12" height="8"/></g></defs>
+    <g class="part">
+      <path d="M62 40H208L220 52V198L208 210H62L50 198V52z"/><path d="M80 70H190V180H80z"/>
+      <g transform="translate(135 125)"><use href="#row"/><use href="#row" transform="rotate(90)"/><use href="#row" transform="rotate(180)"/><use href="#row" transform="rotate(270)"/></g>
+      <circle cx="61" cy="51" r="2.25"/><path class="thin" d="M56 51h10M61 46v10"/><circle cx="61" cy="199" r="2.25"/><path class="thin" d="M56 199h10M61 194v10"/><circle cx="209" cy="51" r="2.25"/><path class="thin" d="M204 51h10M209 46v10"/><circle cx="209" cy="199" r="2.25"/><path class="thin" d="M204 199h10M209 194v10"/>
+      <path d="M280 40H294V210H280zM280 52H294M280 198H294M294 60H364V190H294M364 105H372V145H364"/><rect x="277" y="77.75" width="3" height="12"/><rect x="277" y="105.25" width="3" height="12"/><rect x="277" y="132.75" width="3" height="12"/><rect x="277" y="160.25" width="3" height="12"/>
+    </g>
+    <path class="axis" d="M135 34V216M44 125H226M271 125H380"/>
+    <g>
+      <path class="d" d="M61 46V22M209 46V22M46 40H28M46 210H28M50 202V240M220 202V240M203 83.75H240M203 111.25H240M280 214V240M294 214V228M364 194V240"/>
+      <path class="d a" d="M61 26H209"/><path class="d a" d="M32 40V210"/><path class="d a" d="M50 236H220"/><path class="d a" d="M236 83.75V111.25"/>
+      <path class="d a" d="M80 160H190"/><path class="d a" d="M294 224H364"/><path class="d a" d="M280 236H364"/>
+      <path class="d b" d="M280 224H262"/>
+      <path class="d b" d="M210.6 49.4L230 22H234"/><path class="d b" d="M56 204L42 226H39"/>
+      <g class="r"><text x="135" y="23.5" text-anchor="middle">148 ±0.1</text><text x="135" y="233.5" text-anchor="middle">170 ±0.2</text>
+      <text transform="translate(29.5 125) rotate(-90)" text-anchor="middle">170 ±0.2</text><text x="135" y="157.5" text-anchor="middle">110 ±0.1</text>
+      <text x="239" y="99.2">3× 27.5</text><text x="329" y="221.5" text-anchor="middle">70</text><text x="322" y="233.5" text-anchor="middle">84 ±0.3</text>
+      <text x="261" y="225.7" text-anchor="end">14</text><text x="236" y="23.7">4× Ø4.5 through</text><text x="38" y="227.7" text-anchor="end">4× 12×45°</text></g>
+    </g>
+    <path class="thin" d="M236 27H270V35H236zM244 27V35M262 27V35M240 28.5V33.5M237.5 31H242.5M294 50H306M306 46H314V54H306z"/><circle class="thin" cx="240" cy="31" r="1.7"/>
+    <text x="253" y="32.7" text-anchor="middle">Ø0.2</text><text x="266" y="32.7" text-anchor="middle">A</text><text x="310" y="51.7" text-anchor="middle">A</text>
+    <path d="M294 47.5L298 50L294 52.5z" fill="#10211f"/>
+    <g><text x="10" y="259">1. Dimensions in millimetres</text><text x="10" y="267">2. Unmarked tolerance ±0.5, angles ±1°</text><text x="10" y="275">3. Break sharp edges 0.2 to 0.4</text><text x="10" y="283">4. Surface Ra 1.6 µm, black anodise</text></g>
+    <path class="part" d="M240 250H392V292H240zM240 271H392M316 271V292M354 271V292"/>
+    <text x="245" y="264" style="font-size:9px;font-weight:400">Display bezel</text><text x="245" y="283.5">AL 6061-T6</text><text x="320" y="283.5">Rev B</text><text x="358" y="283.5">Example</text>
+  </svg></div>
+
+  <div class="heights">
+    <div class="intro"><h2>Lettering heights</h2><p>Sizes below follow the ISO 3098 series, measured on the capital. Bold draws its line at 1/10.5 of the height, close to the standard’s 1/10 for type B lettering. Regular is half that, for large titles.</p></div>
+    <p><b>2.5 mm</b><span style="--h:2.5">Torque M6 screws to 9.5 ±0.5 N·m, then mark with paint</span></p>
+    <p><b>3.5 mm</b><span style="--h:3.5">Drill 4× Ø4.5 through, deburr both sides</span></p>
+    <p><b>5 mm</b><span style="--h:5">Ø12.00 +0.02/-0.00 ream after plating</span></p>
+    <p><b>7 mm</b><span style="--h:7">Section A-A, scale 2:1</span></p>
+    <p><b>10 mm</b><span class="reg" style="--h:10">Hinge bracket, left</span></p>
+    <p><b>14 mm</b><span class="reg" style="--h:14">DWG 74-31-08</span></p>
+    <p><b>20 mm</b><span class="reg" style="--h:20">Sheet 2 of 5</span></p>
+  </div>
 </section>
 
-<section>
-  <dl class="stats">
-    <div><dt>Characters</dt><dd>442</dd></div>
-    <div><dt>Ligatures</dt><dd>48</dd></div>
-    <div><dt>Weights</dt><dd>2</dd></div>
-    <div><dt>Units, every cell</dt><dd>550</dd></div>
-  </dl>
+<section class="cockpit" id="avionics">
+  <div class="intro">
+    <h2>Avionics</h2>
+    <p>The letterforms come from the green displays of the F/A-18 Hornet. This is the bezel from the drawing above, switched on. Press the keys to change page, speed, altitude and heading.</p>
+  </div>
+  <div class="fly">
+    <div class="ddi" role="group" aria-label="Simulated cockpit display">
+      <div class="keys t"><button aria-label="Flight page" data-page="HUD"></button><button aria-label="Engine page" data-page="ENG"></button><button aria-label="Navigation page" data-page="NAV"></button><button aria-label="Checklist page" data-page="CHK"></button></div>
+      <div class="keys l"><button aria-label="Increase speed" data-goal="spd" data-by="20"></button><button aria-label="Decrease speed" data-goal="spd" data-by="-20"></button><button aria-label="Turn left 30 degrees" data-goal="hdg" data-by="-30"></button><button aria-label="Turn right 30 degrees" data-goal="hdg" data-by="30"></button></div>
+      <svg id="glass" viewBox="0 0 600 600" role="img" aria-label="Flight display with simulated data"></svg>
+      <div class="keys r"><button aria-label="Climb 1000 feet" data-goal="alt" data-by="1000"></button><button aria-label="Descend 1000 feet" data-goal="alt" data-by="-1000"></button><button aria-label="Colour" aria-pressed="false" data-set="col"></button><button aria-label="Pause motion" aria-pressed="false" data-set="hold"></button></div>
+      <div class="keys f"><button aria-label="Regular weight" aria-pressed="false" data-set="reg"></button><button aria-label="Bold weight" aria-pressed="true" data-set="bold"></button><button aria-label="Slashed zero" aria-pressed="false" data-set="zero"></button><button aria-label="Reset flight" data-reset></button></div>
+    </div>
+    <div>
+      <p class="pairs"><span>0O</span> <span>1I</span> <span>2Z</span> <span>5S</span> <span>8B</span></p>
+      <p>Pairs that get misread on a dim screen. Regular thins out at readout sizes, so use Bold on glass. Turn on the slashed zero when 0 and O can share a field.</p>
+      <table class="radio">
+        <tr><th scope="row">Tower</th><td>118.275</td></tr>
+        <tr><th scope="row">Transponder</th><td>4621</td></tr>
+        <tr><th scope="row">Altimeter</th><td>29.92 IN / 1013 hPa</td></tr>
+        <tr><th scope="row">Position</th><td>N36°14.2' W115°02.7'</td></tr>
+        <tr><th scope="row">Wind</th><td>270°/14 kt</td></tr>
+      </table>
+      <p style="margin-top:1.5rem">Simulated data. Not for flight.</p>
+    </div>
+  </div>
 </section>
 
-<form class="bar" aria-label="Specimen settings" autocomplete="off">
-  <label><input type="checkbox" id="bold"> Bold</label>
+<form class="bar" aria-label="Type settings" autocomplete="off">
   <label><input type="checkbox" id="liga" checked> Ligatures</label>
   <label><input type="checkbox" id="zero"> Slashed zero</label>
+  <label><input type="checkbox" id="thin"> Regular weight</label>
 </form>
 
-<div class="specimen">
-<section>
-  <h2>Sizes</h2>
-  <div class="sizes">
-    <p style="font-size:7rem">Vespa crabro</p>
-    <p style="font-size:4.5rem">Six legs, four wings</p>
-    <p style="font-size:3rem">Quick zephyrs blow, vexing Jim</p>
-    <p style="font-size:2rem">Sphinx of black quartz, judge my vow 0123456789</p>
-    <p style="font-size:1.35rem">Pack my box with five dozen liquor jugs &amp; ship it @ 09:45 for €18.50</p>
-    <p style="font-size:1rem">The five boxing wizards jump quickly (at least 3× per day), then rest until ½ past six.</p>
+<section class="desk" id="programming">
+  <div class="intro">
+    <h2>Programming</h2>
+    <p>Operators join into 48 ligatures without moving a column. There is no lowercase, so Foo and foo look alike: best for G-code, assembly, SQL, logs and terminals, and less so where case carries meaning.</p>
+  </div>
+  <div class="edit try">
+    <figure><figcaption>flight.js, the code flying the display above</figcaption><pre id="source" tabindex="0" aria-label="JavaScript source"></pre></figure>
+    <div class="side">
+      <figure><figcaption>bezel.nc, drilling its four holes</figcaption><pre tabindex="0" aria-label="G-code sample">%
+<span class="k">O1042</span> <span class="o">(DISPLAY BEZEL)</span>
+G21 G17 G40 G80 G90
+<span class="k">T3 M06</span> <span class="o">(DRILL 4.5)</span>
+G54 G00 <span class="n">X-74. Y74.</span> S4200 M03
+G43 H03 <span class="n">Z25.</span> M08
+G98 <span class="k">G83</span> <span class="n">Z-16. R2.</span> Q3. F250.
+<span class="n">X74.</span>
+<span class="n">Y-74.</span>
+<span class="n">X-74.</span>
+G80 M09
+G91 G28 <span class="n">Z0.</span> M05
+<span class="k">M30</span>
+%</pre></figure>
+      <figure><figcaption>Bench test</figcaption><pre class="box" tabindex="0" aria-label="Terminal sample">╔═══════════╤════════╤══════╗
+║ <span class="k">CHECK</span>     │ <span class="k">READ</span>   │      ║
+╠═══════════╪════════╪══════╣
+║ Supply    │ 28.1 V │ ✓ ok ║
+║ Keys      │  16/16 │ ✓ ok ║
+║ Backlight │   92 % │ ✓ ok ║
+║ Case temp │  71 °C │ <span class="q">✗ hi</span> ║
+╚═══════════╧════════╧══════╝
+ <span class="n">██████████████████</span><span class="o">░░░░░░</span> 75%
+
+ <span class="k">&#xe0a0;</span> main <span class="k">&#xe0b1;</span> bench <span class="k">&#xe0b1;</span> 3 of 4</pre></figure>
+    </div>
   </div>
 </section>
 
+<div class="try">
 <section>
-  <h2>Sample text</h2>
-  <div class="prose">
-    <p>A hornet builds in paper. She strips dry wood from a fence post, chews it to pulp and lays it down in a narrow ribbon. Row joins row, and the cells close into hexagons: straight walls, blunt corners, nothing spare.</p>
-    <p>These letters are built the same way. Each one is a single line of constant width, folded at 45° wherever a curve would normally go. The regular weight draws that line 1 unit thick; the bold draws it at 2. The skeleton underneath stays put.</p>
-    <p>Because every character fills an identical cell, columns line up by themselves. Prices, times and part numbers sit in ranks: 08:15, 12:40, 23:59, ready for a departure board or a terminal.</p>
-    <p>“Is there a lowercase?” No – type in either case and you get capitals. Set it large, give it room, and keep long reading for another face.</p>
-  </div>
-</section>
-
-<section>
-  <h2>Ligatures</h2>
-  <p class="lede">Operators join up as you type. Each keeps the width of the characters it replaces, so nothing shifts. Turn them off in the bar above to compare.</p>
-  <h3>All 48</h3>
+  <h2 style="margin-bottom:2.5rem">Ligatures</h2>
   <div class="ligas" id="ligas"></div>
 </section>
 
-<section>
-  <h2>Code and terminal</h2>
-  <div class="two">
-<pre tabindex="0" aria-label="JavaScript sample"><span class="c">// Find every nest within range</span>
-<span class="k">const</span> near = (nests, at, max = <span class="n">250</span>) =&gt;
-  nests
-    .filter(n =&gt; n.live !== <span class="k">false</span>)
-    .filter(n =&gt; dist(n, at) &lt;= max)
-    .map(n =&gt; n.wings ?? <span class="n">4</span>);
-
-<span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i != near.length; i++) {
-  <span class="k">if</span> (a &gt;= b &amp;&amp; c == d) swarm?.push(...near);
-}
-<span class="c">/* 0xFF &gt;&gt; 2 === 63 */</span></pre>
-<pre tabindex="0" aria-label="Rust and markup sample"><span class="k">fn</span> climb(h: <span class="k">f32</span>) -&gt; Result&lt;Nest, Err&gt; {
-  <span class="k">let</span> cells = Vec::&lt;Cell&gt;::new();
-  <span class="k">match</span> h {
-    <span class="n">0.0</span>..=<span class="n">9.5</span> =&gt; Ok(Nest::from(cells)),
-    _ =&gt; Err(<span class="s">"too high"</span>),
-  }
-}
-
-<span class="c">&lt;!-- markup --&gt;</span>
-&lt;<span class="k">nest</span> cells=<span class="s">"640"</span>&gt;&lt;<span class="k">queen</span> /&gt;&lt;/<span class="k">nest</span>&gt;
-
-total := a |&gt; sum <span class="c">-- pipes too</span></pre>
-<pre class="box" tabindex="0" aria-label="Terminal table sample">╔══════════════╤═══════╤════════════╗
-║ <span class="k">NEST</span>         │ <span class="k">CELLS</span> │ <span class="k">LOAD</span>       ║
-╠══════════════╪═══════╪════════════╣
-║ Oak, north   │   640 │ <span class="k">████████</span><span class="c">░░</span> ║
-║ Barn eaves   │   312 │ <span class="k">█████</span><span class="c">░░░░░</span> ║
-║ Old postbox  │    88 │ <span class="k">█▌</span><span class="c">░░░░░░░░</span> ║
-╚══════════════╧═══════╧════════════╝</pre>
-<pre class="box" tabindex="0" aria-label="Terminal tree and prompt sample">╭─ sources
-│  ├─ HornetDisplay-Regular.ufo
-│  ├─ HornetDisplay-Bold.ufo
-│  └─ build_glyphs.py
-╰─ svg ┄┄┄ <span class="k">418 files</span>
-
- <span class="k">&#xe0a0;</span> main <span class="k">&#xe0b1;</span> ✓ built <span class="k">&#xe0b1;</span> ✗ hinted <span class="k">&#xe0b1;</span> ↵</pre>
-  </div>
-</section>
-
-<section>
-  <h2>Languages</h2>
+<section style="padding-top:0">
+  <h2 style="margin-bottom:2.5rem">Drawing notes, ten languages</h2>
   <dl class="langs" id="langs">
-    <div lang="de"><dt>Deutsch</dt><dd>Zwölf Boxkämpfer jagen Viktor quer über den großen Sylter Deich</dd></div>
-    <div lang="fr"><dt>Français</dt><dd>Voix ambiguë d’un cœur qui, au zéphyr, préfère les jattes de kiwis</dd></div>
-    <div lang="es"><dt>Español</dt><dd>¿Quién vio al pingüino? ¡El niño, bajo la montaña!</dd></div>
-    <div lang="pt"><dt>Português</dt><dd>À noite, vovô Kowalsky vê o ímã cair no pé do pinguim</dd></div>
-    <div lang="it"><dt>Italiano</dt><dd>Così è la città: più luce, perché no?</dd></div>
-    <div lang="nl"><dt>Nederlands</dt><dd>Pa’s wijze lynx bezag vroom het fikse aquaduct</dd></div>
-    <div lang="sv"><dt>Svenska</dt><dd>Flygande bäckasiner söka hwila på mjuka tuvor</dd></div>
-    <div lang="da"><dt>Dansk</dt><dd>Quizdeltagerne på Ærø spiste jordbær med fløde</dd></div>
-    <div lang="is"><dt>Íslenska</dt><dd>Kæmi ný öxi hér, ykist þjófum nú bæði víl og ádrepa</dd></div>
-    <div lang="fi"><dt>Suomi</dt><dd>Törkylempijävongahdus</dd></div>
+    <div lang="de"><dt>Deutsch</dt><dd>Maße in mm. Oberfläche geschliffen, Kanten gebrochen</dd></div>
+    <div lang="fr"><dt>Français</dt><dd>Cotes en mm. Arêtes vives à ébavurer, côté extérieur</dd></div>
+    <div lang="es"><dt>Español</dt><dd>Cotas en mm. Diámetro del cañón según plano</dd></div>
+    <div lang="pt"><dt>Português</dt><dd>Dimensões em mm. Não medir no desenho</dd></div>
+    <div lang="it"><dt>Italiano</dt><dd>Quote in mm. Verificare la planarità più volte</dd></div>
+    <div lang="nl"><dt>Nederlands</dt><dd>Maten in mm. Scherpe kanten afbramen, één zijde</dd></div>
+    <div lang="sv"><dt>Svenska</dt><dd>Mått i mm. Gängor smörjs före montering</dd></div>
+    <div lang="da"><dt>Dansk</dt><dd>Mål i mm. Skærpede kanter må ikke forekomme</dd></div>
+    <div lang="is"><dt>Íslenska</dt><dd>Öll mál í mm. Mælið ekki af teikningunni</dd></div>
+    <div lang="fi"><dt>Suomi</dt><dd>Mitat mm. Älä mittaa piirustuksesta</dd></div>
   </dl>
 </section>
 
-<section id="characters">
+<section id="characters" style="padding-top:0">
   <h2>Characters</h2>
-  <div class="sheet">
+  <div class="chart">
     <div id="groups"></div>
     <aside class="view" aria-live="polite"><output id="big">A</output><p id="code">U+0041</p></aside>
   </div>
 </section>
 </div>
 </main>
+<footer>
+  <a href="HornetDisplay-Regular.ttf" download>Regular TTF</a><a href="HornetDisplay-Bold.ttf" download>Bold TTF</a>
+  <a href="HornetDisplay-Regular.woff2" download>Regular WOFF2</a><a href="HornetDisplay-Bold.woff2" download>Bold WOFF2</a>
+  <a href="https://github.com/0x408/hornet-display">Source</a>
+</footer>
+<script id="flight">
+const now  = { spd: 332, alt: 19600, hdg: 306,
+               bank: 0, pitch: 0 };
+const goal = { spd: 332, alt: 19600, hdg: 306 };
+
+const wrap  = deg => (deg % 360 + 360) % 360;
+const clamp = (x, lo, hi) => x <= lo ? lo : x >= hi ? hi : x;
+
+function step(dt) {
+  // Shortest way round to the chosen heading
+  const turn  = wrap(goal.hdg - now.hdg + 180) - 180;
+  const climb = goal.alt - now.alt;
+
+  // Roll in, hold the turn, roll out
+  const ease = 1 - Math.exp(-2 * dt);
+  now.bank  += (clamp(turn * 2, -45, 45) - now.bank) * ease;
+  now.pitch += (clamp(climb / 80, -10, 10) - now.pitch) * ease;
+
+  now.hdg  = wrap(now.hdg + now.bank * 0.15 * dt);
+  now.alt += now.pitch * 30 * dt;
+  now.spd += clamp(goal.spd - now.spd, -12, 12) * dt;
+
+  return Math.abs(turn) < 1 && Math.abs(climb) < 20;
+}
+
+// Speed of sound falls with height, in knots
+const mach = () => now.spd / (661.5 - now.alt * 0.00245);
+</script>
 <script>
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String.fromCodePoint(a + i)).join("");
 const groups = {
@@ -221,17 +383,113 @@ const groups = {
   "Blocks and Powerline": range(0x2580, 0x259F) + "\ue0a0\ue0b0\ue0b1\ue0b2\ue0b3",
 };
 const ligatures = "-> --> <- <-- <-> <--> => ==> <== <=> <==> == === != !== <= >= <> |> <| && || !! ?? ?. :: := ;; .. ... ++ -- ** ## // /// /* */ << >> <<< >>> <<= >>= </ /> </> <!--".split(" ");
-const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? "" });
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text ?? "", className: cls ?? "" });
 
+// Display
+const start = { now: { ...now }, goal: { ...goal } };
+const glass = $("glass");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let page = "HUD", hold = calm, auto = !calm, last = 0, seen = false;
+const pad = (n, w) => String(Math.round(n)).padStart(w, "0");
+const T = (x, y, s, cls = "", at = "middle", size = 22) => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${at}" font-size="${size}">${s}</text>`;
+const box = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="30"/>`;
+const pages = {
+  HUD() {
+    let ladder = "", tape = "";
+    for (let p = -30; p <= 30; p += 5) {
+      const y = (now.pitch - p) * 13;
+      ladder += p ? `<path d="M-90 ${y + Math.sign(p) * 10}V${y}H-40M40 ${y}H90V${y + Math.sign(p) * 10}"${p < 0 ? ' stroke-dasharray="10 6"' : ""}/>${T(-106, y + 7, Math.abs(p), "", "middle", 18)}${T(106, y + 7, Math.abs(p), "", "middle", 18)}` : `<path class="w" d="M-190 ${y}H-45M45 ${y}H190"/>`;
+    }
+    for (let h = Math.ceil((now.hdg - 24) / 5) * 5; h <= now.hdg + 24; h += 5) {
+      const x = 300 + (h - now.hdg) * 5;
+      tape += `<path d="M${x} 118v${h % 10 ? 6 : 12}"/>` + (h % 10 ? "" : T(x, 110, pad(wrap(h), 3), "", "middle", 18));
+    }
+    return `<clipPath id="cut"><path d="M181 140H419V465H181z"/></clipPath>${tape}<path d="M300 134l-7 11h14z"/>
+      <g clip-path="url(#cut)"><g transform="translate(300 300) rotate(${-now.bank})">${ladder}</g></g>
+      <path class="c" d="M289 300a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M289 300h-18M311 300h18M300 289v-12"/>
+      ${box(90, 235, 80)}${T(130, 258, pad(now.spd, 3), "w")}${box(425, 235, 90)}${T(470, 258, pad(now.alt / 10, 1) + "0", "w")}
+      ${T(92, 364, "AOA " + (4 + now.pitch / 5).toFixed(1), "", "start", 18)}${T(92, 386, "M   " + mach().toFixed(2), "", "start", 18)}${T(92, 408, "G   " + (1 / Math.cos(now.bank * Math.PI / 180)).toFixed(1), "", "start", 18)}
+      ${T(508, 408, "VS " + (now.pitch < 0 ? "-" : "+") + pad(Math.abs(now.pitch * 180), 4), "", "end", 18)}
+      <g transform="translate(300 300)">${[-45, -30, -15, 0, 15, 30, 45].map(a => `<path transform="rotate(${a})" d="M0 180v${a % 45 ? 8 : 14}"/>`).join("")}<path class="m" transform="rotate(${-now.bank})" d="M0 178l-7 -11h14z"/></g>`;
+  },
+  ENG() {
+    const t = (now.spd - 180) / 4, row = (y, name, l, r) => T(180, y, l, "w") + T(300, y, name, "c") + T(420, y, r, "w");
+    return T(180, 130, "Left") + T(420, 130, "Right") + `<path d="M120 145H480"/>` + [
+      ["Inlet °C", 11, 11], ["N1 %", 52 + t * .9, 53 + t * .9], ["N2 %", 66 + t * .6, 66 + t * .6], ["EGT °C", 410 + t * 6, 418 + t * 6],
+      ["Fuel PPH", 1800 + t * 70, 1840 + t * 70], ["Nozzle %", 48 - t * .5, 47 - t * .5], ["Oil PSI", 92, 118], ["Vib", 0.3, 0.4],
+    ].map(([n, a, b], i) => row(182 + i * 36, n, ...[a, b].map(v => v < 1 ? v.toFixed(1) : Math.round(v)))).join("")
+      + `<path d="M120 452H480"/>` + T(300, 485, "Oil press R high", "a");
+  },
+  NAV() {
+    let rose = "";
+    for (let a = 0; a < 360; a += 10) rose += `<g transform="rotate(${a})"><path d="M0 -165v${a % 30 ? 8 : 15}"/>${a % 30 ? "" : T(0, -128, { 0: "N", 90: "E", 180: "S", 270: "W" }[a] ?? a / 10, a % 90 ? "" : "w", "middle", 20)}</g>`;
+    return `<g transform="translate(300 310)"><g transform="rotate(${-now.hdg})">${rose}<path class="m" transform="rotate(${goal.hdg})" d="M0 105V-105M-10 -88L0 -108L10 -88"/></g>
+      <path class="c" d="M0 -22V24M-24 4H24M-10 22H10"/><path d="M0 -168l-8 -14h16z"/></g>${box(268, 92, 64)}${T(300, 115, pad(now.hdg, 3), "w")}
+      ${T(92, 130, "WYPT 4", "c", "start", 18)}${T(92, 153, "18.5 NM", "", "start", 18)}${T(508, 130, "CRS " + pad(wrap(goal.hdg), 3), "m", "end", 18)}${T(508, 153, "GS " + pad(now.spd, 3), "", "end", 18)}`;
+  },
+  CHK() {
+    return T(300, 130, "Landing") + `<path d="M120 145H480"/>` + [["Harness", "Locked"], ["Fuel", "5.2"], ["Gear", "Down"], ["Flaps", "Full"], ["Hook", "Up"], ["Anti-skid", "On"], ["Lights", "On"]]
+      .map(([a, b], i) => T(122, 185 + i * 38, a + " " + ".".repeat(27 - a.length - b.length), "", "start") + T(478, 185 + i * 38, b, i == 4 ? "a" : "w", "end")).join("") + `<path d="M120 440H480"/>` + T(300, 475, "Speed " + pad(now.spd, 3) + " kt", "c");
+  },
+};
+function draw() {
+  const on = (x, y, s, lit, at) => T(x, y, s, "", at, 20) + (lit ? `<path d="M${at == "end" ? x - s.length * 11 : at == "start" ? x : x - s.length * 5.5} ${y + 7}h${s.length * 11}"/>` : "");
+  glass.innerHTML = Object.keys(pages).map((p, i) => on(75 + i * 150, 32, p, p == page)).join("")
+    + ["REG", "BOLD", "ZERO", "RSET"].map((s, i) => on(75 + i * 150, 580, s, i == 0 ? glass.classList.contains("reg") : i == 1 ? !glass.classList.contains("reg") : i == 2 && glass.classList.contains("zero"))).join("")
+    + ["SPD↑", "SPD↓", "HDG←", "HDG→"].map((s, i) => on(10, 82 + i * 150, s, false, "start")).join("")
+    + ["ALT↑", "ALT↓", "COL", "HOLD"].map((s, i) => on(590, 82 + i * 150, s, i == 2 ? glass.classList.contains("col") : i == 3 && hold, "end")).join("")
+    + pages[page]();
+}
+function frame(t) {
+  if (!seen || hold) { last = 0; return; }
+  const settled = step(last ? Math.min((t - last) / 1000, .1) : 0);
+  last = t;
+  // Until someone takes the controls, keep changing course
+  if (auto && settled) { goal.hdg = wrap(goal.hdg + 50); goal.alt = goal.alt > 19000 ? 18400 : 19600; }
+  draw();
+  requestAnimationFrame(frame);
+}
+function run() { if (!last) requestAnimationFrame(frame); }
+new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) run(); }).observe(glass);
+const press = (key, on) => document.querySelector(`[data-set="${key}"]`).setAttribute("aria-pressed", on);
+document.querySelector(".ddi").addEventListener("click", ({ target }) => {
+  const d = target.closest("button")?.dataset;
+  if (!d) return;
+  if (d.page) page = d.page;
+  if (d.goal) {
+    auto = false;
+    const v = goal[d.goal] + +d.by;
+    goal[d.goal] = d.goal == "hdg" ? wrap(v) : d.goal == "spd" ? clamp(v, 180, 480) : clamp(v, 1000, 40000);
+    if (hold) for (let i = 0; i < 1200; i++) step(.05);
+  }
+  if (d.set == "col" || d.set == "zero") press(d.set, glass.classList.toggle(d.set));
+  if (d.set == "reg" || d.set == "bold") { glass.classList.toggle("reg", d.set == "reg"); press("reg", d.set == "reg"); press("bold", d.set == "bold"); }
+  if (d.set == "hold") { press("hold", hold = !hold); if (!hold) run(); }
+  if ("reset" in d) { Object.assign(now, start.now); Object.assign(goal, start.goal); auto = !calm; }
+  draw();
+});
+press("hold", hold);
+draw();
+
+// Source listing
+const source = $("source"), code = $("flight").textContent.trim();
+let at = 0;
+for (const m of code.matchAll(/(\/\/.*)|\b(const|function|return)\b|\b(\d[\d.]*)\b/g)) {
+  source.append(code.slice(at, m.index), el("span", m[0], m[1] ? "o" : m[2] ? "k" : "n"));
+  at = m.index + m[0].length;
+}
+source.append(code.slice(at));
+
+// Reference
 for (const seq of ligatures) {
   const cell = el("div");
   cell.append(el("b", seq), el("small", seq));
-  document.getElementById("ligas").append(cell);
+  $("ligas").append(cell);
 }
-const holder = document.getElementById("groups");
+const holder = $("groups");
 for (const [title, chars] of Object.entries(groups)) {
-  const grid = el("div");
-  grid.className = "grid";
+  const grid = el("div", "", "grid");
   for (const ch of chars) {
     const b = el("button", ch);
     b.type = "button";
@@ -245,8 +503,8 @@ holder.addEventListener("click", ({ target }) => {
   if (!b) return;
   holder.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
   b.setAttribute("aria-pressed", "true");
-  document.getElementById("big").textContent = b.textContent;
-  document.getElementById("code").textContent = "U+" + b.textContent.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+  $("big").textContent = b.textContent;
+  $("code").textContent = "U+" + b.textContent.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
 });
 </script>
 </body>
