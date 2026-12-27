@@ -17,10 +17,10 @@ Use Bold for small text and screen readouts. Regular draws a line half as thick 
 
 ## What's in it
 
-- 442 characters: ASCII, Western European (Windows-1252), maths, arrows, box drawing, block elements and five Powerline symbols.
+- 613 characters: ASCII, Western European (Windows-1252), Greek, superscripts and subscripts, maths, technical drawing symbols, arrows, box drawing, block elements and five Powerline symbols.
 - 48 programming ligatures, such as `->`, `=>`, `!==` and `<=`. They are on by default and never shift a column.
 - A slashed zero by default. Stylistic set `ss01` brings back the plain one.
-- No lowercase. Lowercase letters are drawn as capitals, so `Foo` and `foo` look the same.
+- No Latin lowercase. Lowercase letters are drawn as capitals, so `Foo` and `foo` look the same. Lowercase Greek has its own shapes.
 
 ## Use on the web
 

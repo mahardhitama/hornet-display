@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni23E4" format="2">
+  <advance width="550"/>
+  <unicode hex="23E4"/>
+  <outline>
+    <contour>
+      <point x="508" y="333" type="line"/>
+      <point x="508" y="367" type="line"/>
+      <point x="42" y="367" type="line"/>
+      <point x="42" y="333" type="line"/>
+    </contour>
+  </outline>
+</glyph>

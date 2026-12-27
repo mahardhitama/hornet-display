@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="eta" format="2">
+  <advance width="550"/>
+  <unicode hex="03B7"/>
+  <outline>
+    <contour>
+      <point x="125" y="0" type="line"/>
+      <point x="125" y="353" type="line"/>
+      <point x="205" y="433" type="line"/>
+      <point x="345" y="433" type="line"/>
+      <point x="425" y="353" type="line"/>
+      <point x="425" y="-93" type="line"/>
+      <point x="492" y="-93" type="line"/>
+      <point x="492" y="367" type="line"/>
+      <point x="482" y="390" type="line"/>
+      <point x="382" y="490" type="line"/>
+      <point x="358" y="500" type="line"/>
+      <point x="192" y="500" type="line"/>
+      <point x="168" y="490" type="line"/>
+      <point x="125" y="447" type="line"/>
+      <point x="125" y="483" type="line"/>
+      <point x="58" y="483" type="line"/>
+      <point x="58" y="0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

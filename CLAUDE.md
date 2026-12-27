@@ -6,7 +6,7 @@ Hornet Display is a monospaced display typeface in two weights, Regular and Bold
 
 ## How SVGs, sources and fonts relate
 
-The fonts were originally exported from FontLab 8 (version string `FL801`), and the FontLab project file is not in the repository. `sources/build_glyphs.py` is the source for every glyph beyond printable ASCII and `°`, and for the ligatures. It writes them to the UFOs, the SVGs and all six shipped fonts, leaves other glyphs untouched, and is safe to rerun:
+The fonts were originally exported from FontLab 8 (version string `FL801`), and the FontLab project file is not in the repository. `sources/build_glyphs.py` is the source for every glyph beyond printable ASCII and `°`, and for the ligatures. It writes them to the UFOs, the SVGs and all six shipped fonts, leaves other glyphs untouched, and is safe to rerun. Its `VERSION` constant sets the version in the fonts and UFOs; raise it for every release:
 
 ```
 pip install 'fonttools[woff]' shapely ufoLib2
@@ -39,7 +39,8 @@ The result matches the shipped fonts except for slight differences in curved gly
 - 21 SVG units map to the 700-unit cap height, so 1 SVG unit is about 33.33 font units.
 - Every printable character, including space, has an advance width of 550. Capitals are centred in that width.
 - Lowercase `a`–`z` are mapped to glyphs with the same outlines as the capitals and have no SVGs of their own. In the UFOs they are components of the capitals; in the shipped fonts they are separate copies, so a change to a capital there must also be made to its lowercase glyph.
-- Coverage: printable ASCII, Windows-1252 (Western European), `ẞ`, common maths, arrows and shapes, box drawing and block elements (U+2500–U+259F) and five Powerline symbols.
+- Coverage: printable ASCII, Windows-1252 (Western European), `ẞ`, Greek without accents, superscripts and subscripts, maths and scientific symbols, geometric tolerance symbols, arrows and shapes, box drawing and block elements (U+2500–U+259F) and five Powerline symbols.
+- Lowercase Greek and the superscript and subscript letters are drawn as true lowercase, unlike Latin.
 - Accented letters are components: base letter plus a `*comb.case` mark.
 - Box drawing and block glyphs span -150 to 900, the full line height including the line gap, so they join vertically.
 - Ligatures are in `calt`. The leading characters become an empty `liga.spacer` and the last one becomes a wide glyph (`*.liga`) that extends to the left, so every cell stays 550 wide. The digit 0 maps to the slashed `zero.zero` glyph; `ss01` gives the original plain `zero`.

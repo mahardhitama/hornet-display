@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="sigma" format="2">
+  <advance width="550"/>
+  <unicode hex="03C3"/>
+  <outline>
+    <contour>
+      <point x="508" y="500" type="line"/>
+      <point x="168" y="500" type="line"/>
+      <point x="145" y="490" type="line"/>
+      <point x="45" y="390" type="line"/>
+      <point x="35" y="367" type="line"/>
+      <point x="35" y="133" type="line"/>
+      <point x="45" y="110" type="line"/>
+      <point x="145" y="10" type="line"/>
+      <point x="168" y="0" type="line"/>
+      <point x="315" y="0" type="line"/>
+      <point x="339" y="10" type="line"/>
+      <point x="439" y="110" type="line"/>
+      <point x="448" y="133" type="line"/>
+      <point x="448" y="367" type="line"/>
+      <point x="439" y="390" type="line"/>
+      <point x="395" y="433" type="line"/>
+      <point x="508" y="433" type="line"/>
+    </contour>
+    <contour>
+      <point x="301" y="433" type="line"/>
+      <point x="382" y="353" type="line"/>
+      <point x="382" y="147" type="line"/>
+      <point x="301" y="67" type="line"/>
+      <point x="182" y="67" type="line"/>
+      <point x="102" y="147" type="line"/>
+      <point x="102" y="353" type="line"/>
+      <point x="182" y="433" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="theta" format="2">
+  <advance width="550"/>
+  <unicode hex="03B8"/>
+  <outline>
+    <contour>
+      <point x="342" y="700" type="line"/>
+      <point x="208" y="700" type="line"/>
+      <point x="185" y="690" type="line"/>
+      <point x="85" y="590" type="line"/>
+      <point x="75" y="567" type="line"/>
+      <point x="75" y="133" type="line"/>
+      <point x="85" y="110" type="line"/>
+      <point x="185" y="10" type="line"/>
+      <point x="208" y="0" type="line"/>
+      <point x="342" y="0" type="line"/>
+      <point x="365" y="10" type="line"/>
+      <point x="465" y="110" type="line"/>
+      <point x="475" y="133" type="line"/>
+      <point x="475" y="567" type="line"/>
+      <point x="465" y="590" type="line"/>
+      <point x="365" y="690" type="line"/>
+    </contour>
+    <contour>
+      <point x="408" y="553" type="line"/>
+      <point x="408" y="383" type="line"/>
+      <point x="142" y="383" type="line"/>
+      <point x="142" y="553" type="line"/>
+      <point x="222" y="633" type="line"/>
+      <point x="328" y="633" type="line"/>
+    </contour>
+    <contour>
+      <point x="408" y="147" type="line"/>
+      <point x="328" y="67" type="line"/>
+      <point x="222" y="67" type="line"/>
+      <point x="142" y="147" type="line"/>
+      <point x="142" y="317" type="line"/>
+      <point x="408" y="317" type="line"/>
+    </contour>
+  </outline>
+</glyph>

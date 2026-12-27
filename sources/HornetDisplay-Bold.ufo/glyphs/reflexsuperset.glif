@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="reflexsuperset" format="2">
+  <advance width="550"/>
+  <unicode hex="2287"/>
+  <outline>
+    <contour>
+      <point x="425" y="503" type="line"/>
+      <point x="425" y="364" type="line"/>
+      <point x="328" y="267" type="line"/>
+      <point x="92" y="267" type="line"/>
+      <point x="92" y="200" type="line"/>
+      <point x="342" y="200" type="line"/>
+      <point x="365" y="210" type="line"/>
+      <point x="482" y="326" type="line"/>
+      <point x="492" y="350" type="line"/>
+      <point x="492" y="517" type="line"/>
+      <point x="482" y="540" type="line"/>
+      <point x="365" y="657" type="line"/>
+      <point x="342" y="667" type="line"/>
+      <point x="92" y="667" type="line"/>
+      <point x="92" y="600" type="line"/>
+      <point x="328" y="600" type="line"/>
+    </contour>
+    <contour>
+      <point x="458" y="133" type="line"/>
+      <point x="92" y="133" type="line"/>
+      <point x="92" y="67" type="line"/>
+      <point x="458" y="67" type="line"/>
+    </contour>
+  </outline>
+</glyph>

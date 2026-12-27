@@ -146,6 +146,8 @@ pre.box { line-height: 1.05; }
 .k { color: var(--amber); } .n { color: var(--sky); } .q { color: #ffa98a; } .o { color: var(--desk-dim); }
 
 /* Reference */
+.formulas { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr)); gap: 0 4rem; }
+.formulas li { border-top: 1px solid var(--rule); padding: .9rem 0; font-size: clamp(1.4rem, 3.4vw, 2.6rem); line-height: 1.3; white-space: pre; }
 .ligas { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); padding: 0 1px 1px 0; }
 .ligas div { border: 1px solid var(--rule); margin: 0 -1px -1px 0; padding: .9rem .5rem; text-align: center; }
 .ligas b { display: block; font-weight: inherit; font-size: 2.25rem; line-height: 1.4; }
@@ -214,7 +216,7 @@ footer { border-top: 2px solid var(--ink); padding: 2rem var(--pad); display: fl
       <div><p>A monospaced typeface for technical drawing, avionics and programming. One line thickness, straight strokes, capitals only.</p></div>
       <a class="get" href="HornetDisplay-Regular.ttf" download>Download Regular TTF</a>
       <a class="get" href="HornetDisplay-Bold.ttf" download>Download Bold TTF</a>
-      <div>442 characters<br>48 ligatures</div>
+      <div>613 characters<br>48 ligatures</div>
       <a href="https://github.com/mahardhitama/hornet-display">Source, MIT licence</a>
     </div>
   </div>
@@ -293,8 +295,8 @@ footer { border-top: 2px solid var(--ink); padding: 2rem var(--pad); display: fl
   <div class="heights">
     <div class="intro"><h2>Lettering heights</h2><p>Sizes below follow the ISO 3098 series, measured on the capital. Bold draws its line at 1/10.5 of the height, close to the standard’s 1/10 for type B lettering. Regular is half that, for large titles.</p></div>
     <p><b>2.5 mm</b><span style="--h:2.5">Torque M6 screws to 9.5 ±0.5 N·m, then mark with paint</span></p>
-    <p><b>3.5 mm</b><span style="--h:3.5">Drill 4× Ø4.5 through, deburr both sides</span></p>
-    <p><b>5 mm</b><span style="--h:5">Ø12.00 +0.02/-0.00 ream after plating</span></p>
+    <p><b>3.5 mm</b><span style="--h:3.5">Drill 4× ⌀4.5 through, deburr both sides</span></p>
+    <p><b>5 mm</b><span style="--h:5">⌀12.00 +0.02/-0.00 ream after plating</span></p>
     <p><b>7 mm</b><span style="--h:7">Section A-A, scale 2:1</span></p>
     <p><b>10 mm</b><span class="reg" style="--h:10">Hinge bracket, left</span></p>
     <p><b>14 mm</b><span class="reg" style="--h:14">DWG 74-31-08</span></p>
@@ -374,7 +376,24 @@ G91 G28 <span class="n">Z0.</span> M05
 </section>
 
 <div class="try">
-<section>
+<section id="notation">
+  <div class="intro">
+    <h2>Scientific notation</h2>
+    <p>Superscripts, subscripts, Greek and tolerance symbols fill the same cell as everything else. Lowercase Greek keeps its own shapes, so σ never turns into Σ.</p>
+  </div>
+  <ul class="formulas">
+    <li>ℎ = 6.626×10⁻³⁴ J⋅s</li>
+    <li>2H₂ + O₂ ⇌ 2H₂O</li>
+    <li>ΔG° = −RT ln K</li>
+    <li>∇×E = −∂B/∂t</li>
+    <li>|ψ⟩ = α|0⟩ + β|1⟩</li>
+    <li>σ = √(∑(xᵢ−μ)²/n)</li>
+    <li>∀ε>0 ∃δ>0, δ ∈ ℝ</li>
+    <li>⌖ ⌀0.2 A  ⏥ 0.05</li>
+  </ul>
+</section>
+
+<section style="padding-top:0">
   <h2 style="margin-bottom:2.5rem">Ligatures</h2>
   <div class="ligas" id="ligas"></div>
 </section>
@@ -442,11 +461,15 @@ const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String.fromC
 const groups = {
   "Letters": range(0x41, 0x5A) + "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØŒÙÚÛÜÝŸÞŠŽẞ",
   "Lowercase, drawn as capitals": range(0x61, 0x7A) + "àáâãäåæçèéêëìíîïðñòóôõöøœùúûüýÿþšžß",
-  "Figures": "0123456789¹²³¼½¾ªº",
+  "Greek": "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρσςτυφχψωϑϕϵ",
+  "Figures": "0123456789¼½¾ªº",
+  "Superscripts and subscripts": "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ",
   "Punctuation": "!¡?¿.,:;…·•'\"‘’‚“”„‹›«»-–—_()[]{}/\\|¦@&#*§¶†‡©®™°´`¨ˆ˜¯¸␣",
   "Currency": "$¢£¥€¤ƒ",
-  "Mathematics": "+−±×÷=≠≡≈~<>≤≥^¬%‰∞√∑∏∂∫∆∇Ωµπλ∀∃∈⊂⊃∅∧∨∩∪",
-  "Arrows and shapes": "←→↑↓↔↕⇐⇒⇔↵■□▲△▼▽◀◁▶▷◆◇●○✓✗",
+  "Mathematics": "+−±×÷=≠≡≈~<>≤≥^¬%‰∞√∛∜∑∏∂∫∬∭∮∆∇µ∓∝⋅∙∗∘≪≫∼≃≅≲≳≢≐∠⊥∥∴∵⊕⊗⊙′″‴",
+  "Sets, logic and brackets": "∀∃∄∈∉∋⊂⊃⊄⊆⊇∅∖∧∨∩∪⊢⊨ℕℤℚℝℂℙℎℏℓ⟨⟩‖⌈⌉⌊⌋",
+  "Technical drawing": "⌀⌖⏤⏥⌒⌓⌭⌯⌰⏊⌴⌵↧",
+  "Arrows and shapes": "←→↑↓↔↕⇐⇒⇔↵↗↘↖↙↦⇌⇋■□▲△▼▽◀◁▶▷◆◇●○✓✗",
   "Box drawing": range(0x2500, 0x257F),
   "Blocks and Powerline": range(0x2580, 0x259F) + "\ue0a0\ue0b0\ue0b1\ue0b2\ue0b3",
 };

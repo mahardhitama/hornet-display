@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Lambda" format="2">
+  <advance width="550"/>
+  <unicode hex="039B"/>
+  <outline>
+    <contour>
+      <point x="275" y="615" type="line"/>
+      <point x="459" y="2" type="line"/>
+      <point x="491" y="11" type="line"/>
+      <point x="291" y="678" type="line"/>
+      <point x="259" y="678" type="line"/>
+      <point x="59" y="11" type="line"/>
+      <point x="91" y="2" type="line"/>
+    </contour>
+  </outline>
+</glyph>

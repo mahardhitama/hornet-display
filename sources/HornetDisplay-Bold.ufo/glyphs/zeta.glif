@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zeta" format="2">
+  <advance width="550"/>
+  <unicode hex="03B6"/>
+  <outline>
+    <contour>
+      <point x="361" y="633" type="line"/>
+      <point x="68" y="340" type="line"/>
+      <point x="58" y="317" type="line"/>
+      <point x="58" y="183" type="line"/>
+      <point x="68" y="160" type="line"/>
+      <point x="151" y="76" type="line"/>
+      <point x="175" y="67" type="line"/>
+      <point x="361" y="67" type="line"/>
+      <point x="408" y="20" type="line"/>
+      <point x="408" y="4" type="line"/>
+      <point x="358" y="-46" type="line"/>
+      <point x="405" y="-94" type="line"/>
+      <point x="465" y="-34" type="line"/>
+      <point x="475" y="-10" type="line"/>
+      <point x="475" y="33" type="line"/>
+      <point x="465" y="57" type="line"/>
+      <point x="399" y="124" type="line"/>
+      <point x="375" y="133" type="line"/>
+      <point x="189" y="133" type="line"/>
+      <point x="125" y="197" type="line"/>
+      <point x="125" y="303" type="line"/>
+      <point x="465" y="643" type="line"/>
+      <point x="442" y="700" type="line"/>
+      <point x="108" y="700" type="line"/>
+      <point x="108" y="633" type="line"/>
+    </contour>
+  </outline>
+</glyph>
